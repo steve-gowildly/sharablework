@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/",
+    "title": "Sharable — Build it. Share it.",
+    "description": "Build business apps you can actually share—from reusable, self-documenting building blocks ready out of the box for Slack, mobile, and AI agents via MCP.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/how-it-works",
+    "title": "How it works — Sharable",
+    "description": "Reusable building blocks, self-documenting YAML, automatic linked data, and Surround & Replace migrations—without piles of fragile AI code.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/pricing",
+    "title": "Pricing — Sharable",
+    "description": "Predictable, transparent service pricing with zero token math. Build freely and pay fixed rates only for the services and mobile tiers you use.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/security",
+    "title": "Security & IT — Sharable",
+    "description": "Enforced connectivity, data lineage, policy-based sharing that never blocks teams, and an open-source core you can inspect or self-host.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  }
+]

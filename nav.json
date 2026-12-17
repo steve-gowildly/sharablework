@@ -1,0 +1,18 @@
+{
+  "site": "https://sharable.work",
+  "app": "https://app.sharable.work",
+  "nav": [
+    {
+      "label": "How it works",
+      "href": "https://sharable.work/how-it-works"
+    },
+    {
+      "label": "Pricing",
+      "href": "https://sharable.work/pricing"
+    },
+    {
+      "label": "Security",
+      "href": "https://sharable.work/security"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Sharable
+
+> Your work, sharable. Sharable turns plain-English ideas into secure, maintainable business apps built from reusable building blocks—ready out of the box for Slack, mobile, and AI agents via MCP.
+
+## Core pages
+
+- [Home](https://sharable.work/): Build it. Share it. Start building from a prompt and explore how Sharable works.
+- [How it works](https://sharable.work/how-it-works): Reusable building blocks, self-documenting YAML, automatic linked data, and Surround & Replace migrations.
+- [Pricing](https://sharable.work/pricing): Predictable, transparent service pricing with zero token math and three mobile/App Store distribution tiers.
+- [Security & IT](https://sharable.work/security): Policy-based sharing, enforced connectivity, data lineage, and self-hosting options.
+
+## App
+
+- [Start building](https://app.sharable.work/sign-up): Create a workspace and build your first app.
+- [Log in](https://app.sharable.work/sign-in): Sign in to an existing Sharable workspace.
