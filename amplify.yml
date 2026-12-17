@@ -3,18 +3,8 @@ frontend:
   phases:
     build:
       commands:
-        # Stamp shared partials + per-page meta, emit /nav.json, and regenerate sitemap.xml.
-        # Idempotent: guarantees every deploy has canonical chrome even if a local run was skipped.
-        - python3 release-kit/build.py
-        # Preview branches get a Disallow robots.txt so preview URLs never compete in search.
-        - 'case "$AWS_BRANCH" in main|production) ;; *) printf "User-agent: *\nDisallow: /\n" > robots.txt ;; esac'
-        # Emit a flat <slug>.html beside every <slug>/index.html so Amplify serves clean
-        # no-trailing-slash URLs (e.g. /pricing) with HTTP 200 instead of 301-ing to /pricing/.
-        - find . -mindepth 2 -name index.html -not -path './.git/*' -not -path './release-kit/*' -not -path './partials/*' | while read f; do cp "$f" "${f%/index.html}.html"; done
-        # Strip build machinery and internal docs from the published artifact.
-        - rm -rf release-kit partials .claude
-        - rm -f amplify.yml CLAUDE.md sharable-marketing-brief.md
+        - npm run build
   artifacts:
-    baseDirectory: /
+    baseDirectory: dist
     files:
       - '**/*'

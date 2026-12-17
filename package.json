@@ -1,0 +1,11 @@
+{
+  "name": "sharablework-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node release-kit/build.mjs --out dist",
+    "stamp": "node release-kit/build.mjs",
+    "check": "node release-kit/build.mjs --check"
+  }
+}
