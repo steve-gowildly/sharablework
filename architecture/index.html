@@ -22,17 +22,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <!-- /@partial:head-start -->
 <!-- @meta -->
-<title>How it works — Sharable</title>
-<link rel="canonical" href="https://sharable.work/how-it-works"/>
-<meta name="description" content="Reusable building blocks, self-documenting YAML, automatic linked data, and Surround &amp; Replace migrations—without piles of fragile AI code."/>
+<title>Architecture — Sharable</title>
+<link rel="canonical" href="https://sharable.work/architecture"/>
+<meta name="description" content="Reusable, self-documenting building blocks backed by open-standard YAML, automatic linked data, BYO-LLM via MCP, and Surround &amp; Replace migrations."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
-<meta property="og:url" content="https://sharable.work/how-it-works"/>
-<meta property="og:title" content="How it works — Sharable"/>
-<meta property="og:description" content="Reusable building blocks, self-documenting YAML, automatic linked data, and Surround &amp; Replace migrations—without piles of fragile AI code."/>
+<meta property="og:url" content="https://sharable.work/architecture"/>
+<meta property="og:title" content="Architecture — Sharable"/>
+<meta property="og:description" content="Reusable, self-documenting building blocks backed by open-standard YAML, automatic linked data, BYO-LLM via MCP, and Surround &amp; Replace migrations."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="How it works — Sharable"/>
-<meta name="twitter:description" content="Reusable building blocks, self-documenting YAML, automatic linked data, and Surround &amp; Replace migrations—without piles of fragile AI code."/>
+<meta name="twitter:title" content="Architecture — Sharable"/>
+<meta name="twitter:description" content="Reusable, self-documenting building blocks backed by open-standard YAML, automatic linked data, BYO-LLM via MCP, and Surround &amp; Replace migrations."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=375a19dd"/>
+<link rel="stylesheet" href="/css/site.css?v=197a5473"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -53,9 +53,10 @@
       <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/how-it-works" aria-current="page">How it works</a>
-      <a href="/pricing">Pricing</a>
+      <a href="/publish">Publish</a>
+      <a href="/architecture" aria-current="page">Architecture</a>
       <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
@@ -74,9 +75,10 @@
 <div class="drawer" id="mobileDrawer" hidden>
   <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
     <nav class="drawer-nav" aria-label="Mobile navigation">
-      <a href="/how-it-works" aria-current="page">How it works</a>
-      <a href="/pricing">Pricing</a>
+      <a href="/publish">Publish</a>
+      <a href="/architecture" aria-current="page">Architecture</a>
       <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
     </nav>
     <div class="drawer-actions">
       <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
@@ -88,41 +90,78 @@
 <!-- /@partial:header -->
 
 <main id="main">
-  <section class="page-hero">
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-plum">
+      <h1>Building blocks, not a mountain of mystery code.</h1>
+      <p>Sharable apps are composed from maintained, self-documenting primitives backed by open-standard YAML—so they stay sharp next month and hand off cleanly to IT.</p>
+    </section>
+  </div>
+
+  <section class="beat">
     <div class="container">
-      <h1>Reusable building blocks, not mystery code.</h1>
-      <p class="lead">Every Sharable app is assembled from maintained primitives, documented in plain English and open-standard YAML, and ready for your team and AI agents from minute one.</p>
+      <div class="beat-head">
+        <h2>Everything you need. Nothing to babysit.</h2>
+        <div class="beat-sub">
+          <p>When Sharable upgrades a component, every app built on it gets better automatically.</p>
+        </div>
+      </div>
+
+      <div class="tier-grid">
+        <article class="tier-card" style="--bar:var(--marigold)">
+          <h3>Auto-maintained primitives</h3>
+          <p>Tables, payment fields, file previews, approvals, dashboards, and containerized custom views—designed and patched by Sharable.</p>
+        </article>
+        <article class="tier-card" style="--bar:var(--crimson)">
+          <h3>Self-documenting YAML</h3>
+          <p>Every screen and rule explains why it exists in plain English (with deeper detail on click) and lives in clean, open-standard YAML.</p>
+        </article>
+        <article class="tier-card" style="--bar:var(--sky)">
+          <h3>Automatic linked data</h3>
+          <p>Connect Shopify, Stripe, Airtable, email, calendars, and transcripts without designing join tables or brittle pipelines.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container two-up">
-      <article class="info-card">
-        <h3>Maintained primitives that upgrade themselves</h3>
-        <p>Tables, rich field types (payments, file previews, approvals), dashboards, and containerized custom views are maintained by Sharable—so your apps improve automatically without breaking next month.</p>
-      </article>
-      <article class="info-card">
-        <h3>Self-documenting for humans and AI</h3>
-        <p>Every screen, field, and rule explains why it exists with concise summaries that expand on click—and maps cleanly to open-standard YAML for effortless Dev or IT handoff.</p>
-      </article>
-      <article class="info-card" id="surround-replace">
-        <h3>Automatic linked data &amp; Surround and Replace</h3>
-        <p>Connect Shopify, Stripe, Airtable, email, calendars, Slack, and meeting transcripts without designing join tables. Build around a legacy tool, pull in the data and rules, and retire the old subscription on your timeline.</p>
-      </article>
-      <article class="info-card">
-        <h3>Headless MCP &amp; Bring Your Own LLM</h3>
-        <p>Orchestrate building directly from Claude, ChatGPT, Codex, or Gemini—or use Sharable&rsquo;s visual editor. Every published app exposes a governed MCP server out of the gate.</p>
-      </article>
+  <section class="beat" style="padding-top:0">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Surround &amp; Replace legacy tools.</h2>
+        <div class="beat-sub">
+          <p>Outgrown an expensive platform? Replace it at your pace—without a risky big-bang migration.</p>
+        </div>
+      </div>
+
+      <div class="migrate-flow">
+        <div class="m-step">
+          <span class="m-num mono">01 &middot; SURROUND</span>
+          <strong>Connect the old tool</strong>
+          <span>Build a fast Sharable app on top of your existing system and live data.</span>
+        </div>
+        <div class="m-arrow" aria-hidden="true">&rarr;</div>
+        <div class="m-step active">
+          <span class="m-num mono">02 &middot; MOVE THE WORK</span>
+          <strong>Bring over rules &amp; team</strong>
+          <span>Your team works in Slack, web, and mobile while data syncs cleanly.</span>
+        </div>
+        <div class="m-arrow" aria-hidden="true">&rarr;</div>
+        <div class="m-step">
+          <span class="m-num mono">03 &middot; REPLACE</span>
+          <strong>Cancel the old contract</strong>
+          <span>Keep the data in Sharable and turn off the bloated tool on your timeline.</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="cta-band">
     <div class="cta-card">
-      <h2>Start with one workflow. Connect the rest when you&rsquo;re ready.</h2>
-      <p>Describe what your team needs and get a live, sharable app in minutes.</p>
+      <h2>Bring your own LLM. Keep your standards.</h2>
+      <p>Build in Sharable or straight from Claude, ChatGPT, Codex, or Gemini.</p>
       <div class="cta-actions">
-        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Start building free</a>
-        <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/security" class="btn btn-ghost-light btn-lg">See IT &amp; security</a>
       </div>
     </div>
   </section>
@@ -136,25 +175,26 @@
         <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
         <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
       </a>
-      <p class="footer-tagline">Your work, sharable. Business apps built from reusable, governed building blocks.</p>
+      <p class="footer-tagline">Your work, sharable.</p>
     </div>
     <div class="footer-cols">
       <div class="footer-col">
         <h3>Product</h3>
-        <a href="/how-it-works" aria-current="page">How it works</a>
-        <a href="/pricing">Pricing</a>
+        <a href="/publish">Publish everywhere</a>
+        <a href="/architecture" aria-current="page">Architecture</a>
         <a href="/security">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
       </div>
       <div class="footer-col">
-        <h3>Start building</h3>
-        <a href="https://app.sharable.work/sign-up">Create a workspace</a>
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
         <a href="https://app.sharable.work/sign-in">Log in</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>&copy; 2026 Sharable. All rights reserved.</span>
+    <span>&copy; 2026 Sharable</span>
     <span>sharable.work</span>
   </div>
 </footer>

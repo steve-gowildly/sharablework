@@ -16,5 +16,11 @@
     "target": "https://sharable.work",
     "status": "301",
     "condition": null
+  },
+  {
+    "source": "/how-it-works",
+    "target": "/architecture",
+    "status": "301",
+    "condition": null
   }
 ]

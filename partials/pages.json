@@ -2,28 +2,35 @@
   {
     "path": "/",
     "title": "Sharable — Build it. Share it.",
-    "description": "Build business apps you can actually share—from reusable, self-documenting building blocks ready out of the box for Slack, mobile, and AI agents via MCP.",
+    "description": "Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP.",
     "sitemap": true,
     "lastmod": "2026-12-16"
   },
   {
-    "path": "/how-it-works",
-    "title": "How it works — Sharable",
-    "description": "Reusable building blocks, self-documenting YAML, automatic linked data, and Surround & Replace migrations—without piles of fragile AI code.",
+    "path": "/publish",
+    "title": "Publish Everywhere — Sharable",
+    "description": "Share once and work everywhere: interactive Slack unfurls, web links, three paths to native iOS & Android App Store distribution, and MCP for AI agents.",
     "sitemap": true,
     "lastmod": "2026-12-16"
   },
   {
-    "path": "/pricing",
-    "title": "Pricing — Sharable",
-    "description": "Predictable, transparent service pricing with zero token math. Build freely and pay fixed rates only for the services and mobile tiers you use.",
+    "path": "/architecture",
+    "title": "Architecture — Sharable",
+    "description": "Reusable, self-documenting building blocks backed by open-standard YAML, automatic linked data, BYO-LLM via MCP, and Surround & Replace migrations.",
     "sitemap": true,
     "lastmod": "2026-12-16"
   },
   {
     "path": "/security",
     "title": "Security & IT — Sharable",
-    "description": "Enforced connectivity, data lineage, policy-based sharing that never blocks teams, and an open-source core you can inspect or self-host.",
+    "description": "Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/pricing",
+    "title": "Pricing — Sharable",
+    "description": "Zero token math. Build freely and pay clear, fixed rates only for built-in services and native App Store publishing tiers.",
     "sitemap": true,
     "lastmod": "2026-12-16"
   }

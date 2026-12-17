@@ -24,15 +24,15 @@
 <!-- @meta -->
 <title>Security &amp; IT — Sharable</title>
 <link rel="canonical" href="https://sharable.work/security"/>
-<meta name="description" content="Enforced connectivity, data lineage, policy-based sharing that never blocks teams, and an open-source core you can inspect or self-host."/>
+<meta name="description" content="Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/security"/>
 <meta property="og:title" content="Security &amp; IT — Sharable"/>
-<meta property="og:description" content="Enforced connectivity, data lineage, policy-based sharing that never blocks teams, and an open-source core you can inspect or self-host."/>
+<meta property="og:description" content="Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Security &amp; IT — Sharable"/>
-<meta name="twitter:description" content="Enforced connectivity, data lineage, policy-based sharing that never blocks teams, and an open-source core you can inspect or self-host."/>
+<meta name="twitter:description" content="Guardrails without bottlenecks: policy-based sharing, enforced connectivity, full data lineage, local runtime agent, and an open-source core."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=375a19dd"/>
+<link rel="stylesheet" href="/css/site.css?v=197a5473"/>
 <!-- /@partial:head-common -->
 </head>
 <body>
@@ -53,9 +53,10 @@
       <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/how-it-works">How it works</a>
-      <a href="/pricing">Pricing</a>
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
       <a href="/security" aria-current="page">Security</a>
+      <a href="/pricing">Pricing</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
@@ -74,9 +75,10 @@
 <div class="drawer" id="mobileDrawer" hidden>
   <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
     <nav class="drawer-nav" aria-label="Mobile navigation">
-      <a href="/how-it-works">How it works</a>
-      <a href="/pricing">Pricing</a>
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
       <a href="/security" aria-current="page">Security</a>
+      <a href="/pricing">Pricing</a>
     </nav>
     <div class="drawer-actions">
       <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
@@ -88,41 +90,63 @@
 <!-- /@partial:header -->
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <h1>Built for business teams. Designed to make IT smile.</h1>
-      <p class="lead">Turn shadow AI prototypes into governed, auditable apps—with enforced connectivity, field-level sharing policies, and open-standard YAML you can inspect or self-host.</p>
+  <div class="sub-hero-wrap">
+    <section class="sub-hero t-sky">
+      <h1>Built for business teams.<br/>Designed to make IT smile.</h1>
+      <p>Turn shadow AI tools into governed software. IT sets the guardrails once—and teams keep shipping without bottlenecks.</p>
+    </section>
+  </div>
+
+  <section class="beat">
+    <div class="container bento-two">
+      <article class="bento-tile bento-sky">
+        <div>
+          <h3>Policy-based sharing (never blocked).</h3>
+          <p>Mark PII or financial fields internal-only. External links automatically mask sensitive values while keeping the app live.</p>
+        </div>
+        <div class="mask-demo">
+          <div class="mask-row"><span>Internal view</span><span class="mono">84-2910482</span></div>
+          <div class="mask-row"><span>External share</span><span class="mask-val secret mono">&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>
+        </div>
+      </article>
+
+      <article class="bento-tile bento-warm">
+        <div>
+          <h3>Enforced connectivity &amp; lineage.</h3>
+          <p>No rogue direct HTTP calls hidden in AI-generated code. Every connector is declared, audited, and tracked from source to screen.</p>
+        </div>
+        <div class="mask-demo">
+          <div class="mask-row"><span>Approved connectors</span><span class="pill pill-good">Enforced</span></div>
+          <div class="mask-row"><span>Data lineage</span><span class="pill pill-sky">Tracked end-to-end</span></div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container two-up">
-      <article class="info-card">
-        <h3>Policy-based sharing (never blocked)</h3>
-        <p>IT sets clear rules—like keeping SSNs or compensation fields internal-only—while teams keep shipping and sharing the rest of the app safely.</p>
+  <section class="beat" style="padding-top:0">
+    <div class="container tier-grid">
+      <article class="tier-card" style="--bar:var(--mint)">
+        <h3>Local runtime agent</h3>
+        <p>Lightweight WebSocket agent connects behind-the-firewall files and on-prem databases without opening inbound ports.</p>
       </article>
-      <article class="info-card">
-        <h3>Enforced connectivity &amp; data lineage</h3>
-        <p>No rogue direct HTTP calls or opaque prompts leaking data. Every connection runs through an enforced connectivity layer with full data lineage.</p>
+      <article class="tier-card" style="--bar:var(--berry)">
+        <h3>Enterprise SSO &amp; SCIM</h3>
+        <p>OIDC and SAML single sign-on, workspace domain verification, and automated SCIM provisioning built in.</p>
       </article>
-      <article class="info-card">
-        <h3>Behind-the-firewall local runtime agent</h3>
-        <p>Connect local files and private on-prem databases securely over WebSockets using a lightweight runtime agent—without exposing internal networks.</p>
-      </article>
-      <article class="info-card">
-        <h3>Enterprise SSO &amp; open-source transparency</h3>
-        <p>OIDC and SAML single sign-on, SCIM provisioning, open-standard YAML definitions, and an engine you can inspect or self-host for your company.</p>
+      <article class="tier-card" style="--bar:var(--sky)">
+        <h3>Open-source transparency</h3>
+        <p>Inspect the open-standard YAML definitions, run on our hosted cloud, or self-host the core engine for your company.</p>
       </article>
     </div>
   </section>
 
   <section class="cta-band">
     <div class="cta-card">
-      <h2>Give your teams an app builder IT can actually approve.</h2>
-      <p>Spin up a workspace in minutes or run the platform in your own environment.</p>
+      <h2>Give your teams a builder IT can actually say yes to.</h2>
+      <p>Start on our secure cloud or self-host behind your firewall.</p>
       <div class="cta-actions">
-        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Create a workspace</a>
-        <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Create a workspace</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
       </div>
     </div>
   </section>
@@ -136,25 +160,26 @@
         <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
         <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
       </a>
-      <p class="footer-tagline">Your work, sharable. Business apps built from reusable, governed building blocks.</p>
+      <p class="footer-tagline">Your work, sharable.</p>
     </div>
     <div class="footer-cols">
       <div class="footer-col">
         <h3>Product</h3>
-        <a href="/how-it-works">How it works</a>
-        <a href="/pricing">Pricing</a>
+        <a href="/publish">Publish everywhere</a>
+        <a href="/architecture">Architecture</a>
         <a href="/security" aria-current="page">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
       </div>
       <div class="footer-col">
-        <h3>Start building</h3>
-        <a href="https://app.sharable.work/sign-up">Create a workspace</a>
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
         <a href="https://app.sharable.work/sign-in">Log in</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>&copy; 2026 Sharable. All rights reserved.</span>
+    <span>&copy; 2026 Sharable</span>
     <span>sharable.work</span>
   </div>
 </footer>

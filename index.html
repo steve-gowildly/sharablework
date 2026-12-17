@@ -24,15 +24,15 @@
 <!-- @meta -->
 <title>Sharable — Build it. Share it.</title>
 <link rel="canonical" href="https://sharable.work/"/>
-<meta name="description" content="Build business apps you can actually share—from reusable, self-documenting building blocks ready out of the box for Slack, mobile, and AI agents via MCP."/>
+<meta name="description" content="Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP."/>
 <meta property="og:site_name" content="Sharable"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://sharable.work/"/>
 <meta property="og:title" content="Sharable — Build it. Share it."/>
-<meta property="og:description" content="Build business apps you can actually share—from reusable, self-documenting building blocks ready out of the box for Slack, mobile, and AI agents via MCP."/>
+<meta property="og:description" content="Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Sharable — Build it. Share it."/>
-<meta name="twitter:description" content="Build business apps you can actually share—from reusable, self-documenting building blocks ready out of the box for Slack, mobile, and AI agents via MCP."/>
+<meta name="twitter:description" content="Build business apps that hold up on Monday morning—from reusable building blocks ready for Slack, native mobile, and AI agents via MCP."/>
 <!-- /@meta -->
 <!-- @partial:head-common -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=375a19dd"/>
+<link rel="stylesheet" href="/css/site.css?v=197a5473"/>
 <!-- /@partial:head-common -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Sharable","url":"https://sharable.work/","logo":"https://sharable.work/images/sharable-icon.svg","slogan":"Your work, sharable."}
@@ -56,9 +56,10 @@
       <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/how-it-works">How it works</a>
-      <a href="/pricing">Pricing</a>
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
       <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
@@ -77,9 +78,10 @@
 <div class="drawer" id="mobileDrawer" hidden>
   <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
     <nav class="drawer-nav" aria-label="Mobile navigation">
-      <a href="/how-it-works">How it works</a>
-      <a href="/pricing">Pricing</a>
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
       <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
     </nav>
     <div class="drawer-actions">
       <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
@@ -91,7 +93,7 @@
 <!-- /@partial:header -->
 
 <main id="main">
-  <!-- Above the fold: identical "Build it. Share it." sunset hero & prompt box as app.sharable.work -->
+  <!-- Full-screen sunset hero matching app.sharable.work -->
   <section class="hero-shell" aria-label="Start building with Sharable">
     <div class="sharable-hero-card">
       <div class="hero-copy">
@@ -121,119 +123,65 @@
     </div>
   </section>
 
-  <!-- Below the fold: marketing-controlled story with pure HTML/CSS animated visuals -->
-  <section class="section section-first" id="below-fold">
-    <div class="container section-grid">
-      <div class="section-copy">
-        <h2>Demos are easy. Monday morning is hard.</h2>
-        <p class="lead">Most AI app builders hand you thousands of lines of mystery code and step back. Sharable assembles every app from reusable, self-documenting building blocks that stay secure and upgrade automatically over time.</p>
-        <a class="section-link" href="/how-it-works">See how building blocks work &rarr;</a>
-      </div>
-
-      <div class="visual-frame" aria-label="Animated diagram of reusable Sharable building blocks">
-        <div class="visual-head">
-          <span class="mono">expense-approvals.yaml</span>
-          <span class="live-pill"><span class="live-dot"></span>Auto-maintained</span>
-        </div>
-        <div class="blocks-stack">
-          <div class="block-row" style="--d:0s">
-            <div class="block-left">
-              <span class="block-swatch" style="background:var(--marigold)"></span>
-              <div>
-                <div class="block-name">Table &middot; Expenses</div>
-                <div class="block-meta">Auto-linked to Team &amp; Vendors</div>
-              </div>
-            </div>
-            <span class="block-badge">Schema v4</span>
-          </div>
-          <div class="block-row" style="--d:1.5s">
-            <div class="block-left">
-              <span class="block-swatch" style="background:var(--crimson)"></span>
-              <div>
-                <div class="block-name">Approval workflow</div>
-                <div class="block-meta">Routes over $500 to finance lead</div>
-              </div>
-            </div>
-            <span class="block-badge">Self-documented</span>
-          </div>
-          <div class="block-row" style="--d:3.0s">
-            <div class="block-left">
-              <span class="block-swatch" style="background:var(--sky)"></span>
-              <div>
-                <div class="block-name">Slack &amp; Mobile views</div>
-                <div class="block-meta">Rich unfurls + native container</div>
-              </div>
-            </div>
-            <span class="block-badge">Ready out of box</span>
-          </div>
-          <div class="block-row" style="--d:4.5s">
-            <div class="block-left">
-              <span class="block-swatch" style="background:var(--mint)"></span>
-              <div>
-                <div class="block-name">Governance &amp; MCP surface</div>
-                <div class="block-meta">Policy-checked for humans &amp; agents</div>
-              </div>
-            </div>
-            <span class="block-badge">Upgraded</span>
-          </div>
-        </div>
-        <div class="yaml-footer mono">
-          <span>Open-standard YAML spec</span>
-          <span>0 lines of fragile code</span>
+  <!-- Beat 1: Visual contrast — Mystery Code vs. 5-Color Building Blocks -->
+  <section class="beat" id="below-fold">
+    <div class="container">
+      <div class="beat-head">
+        <h2>Demos are easy.<br/>Monday morning is hard.</h2>
+        <div class="beat-sub">
+          <p>Code is great. A 40,000-line pile of mystery code for a team tracker? Less great.</p>
+          <a class="accent-link" href="/architecture">See the architecture &rarr;</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container section-grid reverse">
-      <div class="section-copy">
-        <h2>Ready everywhere your team works.</h2>
-        <p class="lead">Drop a record into Slack and it unfurls with interactive actions. Open it on a phone and it feels native—or let us publish to the App Store under our name or yours for a flat fee.</p>
-        <a class="section-link" href="/pricing#mobile">See mobile &amp; App Store tiers &rarr;</a>
-      </div>
-
-      <div class="visual-frame" aria-label="Animated diagram showing one Sharable record working across Slack, mobile, and web">
-        <div class="visual-head">
-          <span>One app, every surface</span>
-          <span class="live-pill"><span class="live-dot"></span>Synced live</span>
-        </div>
-        <div class="fanout-source">
-          <div>
-            <strong>Q3 Vendor Approval &middot; Acme Corp</strong>
-            <div class="block-meta">Updated 2s ago &middot; $14,200</div>
+      <div class="contrast-stage">
+        <div class="vs-card vs-bad" aria-label="Typical AI code generator output">
+          <div class="vs-top">
+            <span class="vs-title">Vibe-coded prototype</span>
+            <span class="pill pill-bad">42,810 lines</span>
           </div>
-          <span class="block-badge">Pending review</span>
+          <div class="code-mess mono">
+            <div class="code-line">src/components/TableFinalV3_fix.tsx</div>
+            <div class="code-line err" style="--d:0s">ERR: CORS blocked on Salesforce webhook</div>
+            <div class="code-line">src/hooks/useAuthHack.ts // TODO fix</div>
+            <div class="code-line err" style="--d:1.2s">WARN: SSN column exposed on public route</div>
+            <div class="code-line">package.json (194 packages, 11 outdated)</div>
+          </div>
+          <div class="vs-foot">
+            <span>IT blocks it</span>
+            <span>&middot;</span>
+            <span>Nobody can maintain it</span>
+          </div>
         </div>
-        <svg class="fanout-wires" viewBox="0 0 480 44" preserveAspectRatio="none" aria-hidden="true">
-          <path class="wire-path" d="M240 0 C240 22, 80 18, 80 44"/>
-          <path class="wire-path" d="M240 0 L240 44"/>
-          <path class="wire-path" d="M240 0 C240 22, 400 18, 400 44"/>
-          <path class="wire-pulse" style="--d:0s" d="M240 0 C240 22, 80 18, 80 44"/>
-          <path class="wire-pulse" style="--d:1.05s" d="M240 0 L240 44"/>
-          <path class="wire-pulse" style="--d:2.1s" d="M240 0 C240 22, 400 18, 400 44"/>
-        </svg>
-        <div class="surface-grid">
-          <div class="surface-card" style="--d:0s">
-            <div class="surface-title"><span class="block-swatch" style="background:var(--mint)"></span>Slack</div>
-            <div class="surface-body slack-bar">
-              <strong>Acme Corp</strong><br/>Ready for finance sign-off
-              <div class="mini-btns">
-                <span class="mini-btn ok">Approve</span>
-                <span class="mini-btn">Ask</span>
+
+        <div class="vs-card vs-good" aria-label="Sharable reusable building blocks">
+          <div class="vs-top">
+            <span class="vs-title">Sharable building blocks</span>
+            <span class="pill pill-good">Auto-upgraded &middot; YAML</span>
+          </div>
+          <div class="petal-blocks">
+            <div class="p-block c-marigold" style="--d:0s">
+              <strong>Connected Data</strong>
+              <span>Auto-linked tables &amp; tools</span>
+            </div>
+            <div class="p-block c-crimson" style="--d:1.2s">
+              <strong>Workflows</strong>
+              <span>Approvals, alerts &amp; rules</span>
+            </div>
+            <div class="p-block c-sky" style="--d:2.4s">
+              <strong>Polished UI</strong>
+              <span>Web, mobile &amp; Slack ready</span>
+            </div>
+            <div class="p-block c-mint" style="--d:3.6s">
+              <strong>Governance</strong>
+              <span>PII policies &amp; lineage</span>
+            </div>
+            <div class="p-block c-plum wide" style="--d:4.8s">
+              <div>
+                <strong>MCP &amp; Self-Documenting Spec</strong>
+                <span>Readable by humans, IT, and every AI agent</span>
               </div>
-            </div>
-          </div>
-          <div class="surface-card" style="--d:2s">
-            <div class="surface-title"><span class="block-swatch" style="background:var(--sky)"></span>Mobile</div>
-            <div class="surface-body">
-              Instant native iOS &amp; Android container, or turnkey App Store release.
-            </div>
-          </div>
-          <div class="surface-card" style="--d:4s">
-            <div class="surface-title"><span class="block-swatch" style="background:var(--marigold)"></span>Web</div>
-            <div class="surface-body">
-              Clean dashboard, public forms, or custom domain—shared in one link.
+              <span class="p-check">Ready</span>
             </div>
           </div>
         </div>
@@ -241,110 +189,107 @@
     </div>
   </section>
 
-  <section class="section">
-    <div class="container section-grid">
-      <div class="section-copy">
-        <h2>Build from your AI. Run with your AI.</h2>
-        <p class="lead">Build inside Sharable or straight from Claude, ChatGPT, Codex, or Gemini. Every app is MCP-ready and self-documented out of the box, so your agents know how to read, update, and operate it safely.</p>
-        <a class="section-link" href="https://app.sharable.work/sign-up">Connect your LLM &rarr;</a>
-      </div>
-
-      <div class="visual-frame" aria-label="Animated diagram of BYO-LLM and MCP agent flow">
-        <div class="visual-head">
-          <span>Headless &amp; MCP-ready</span>
-          <span class="mono">mcp/w/team/apps/ops</span>
-        </div>
-        <div class="mcp-flow">
-          <div class="llm-row">
-            <div class="llm-chip" style="--d:0s">Claude</div>
-            <div class="llm-chip" style="--d:2s">ChatGPT</div>
-            <div class="llm-chip" style="--d:4s">Codex</div>
-            <div class="llm-chip" style="--d:6s">Gemini</div>
-          </div>
-          <div class="mcp-connector" aria-hidden="true"></div>
-          <div class="mcp-hub">
-            <img src="/images/sharable-icon.svg" alt="" width="20" height="20"/>
-            <span>Sharable MCP &middot; Governed schema</span>
-          </div>
-          <div class="mcp-connector" aria-hidden="true"></div>
-          <div class="action-row">
-            <div class="action-pill" style="--d:0s"><span class="tick">&check;</span>Read records</div>
-            <div class="action-pill" style="--d:2s"><span class="tick">&check;</span>Update status</div>
-            <div class="action-pill" style="--d:4s"><span class="tick">&check;</span>Run workflow</div>
-          </div>
+  <!-- Beat 2: Bold Deep-Plum Showcase — Share Once, Works Everywhere -->
+  <div class="band-wrap">
+    <section class="band-plum" aria-label="Publish everywhere">
+      <div class="beat-head">
+        <h2>Share it once.<br/>It works everywhere.</h2>
+        <div class="beat-sub">
+          <p>Drop a record in Slack. Open it on a phone. Let Claude or ChatGPT update it.</p>
+          <a class="accent-link" href="/publish">See publishing &amp; App Store tiers &rarr;</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container section-grid reverse">
-      <div class="section-copy">
-        <h2>Safe to share. Easy for IT to approve.</h2>
-        <p class="lead">IT sets clear guardrails—like keeping sensitive fields internal-only—without shutting down the app. Enforced data connections, full lineage, and an open-source core you can inspect or self-host.</p>
-        <a class="section-link" href="/security">Inspect security &amp; governance &rarr;</a>
-      </div>
-
-      <div class="visual-frame" aria-label="Animated diagram showing policy-based sharing masking sensitive fields externally">
-        <div class="visual-head">
-          <span>Policy-based sharing</span>
-          <span class="mono">rule: pii_internal_only</span>
-        </div>
-        <div class="policy-grid">
-          <div class="policy-pane">
-            <div class="policy-pane-head">
-              <span>Internal team</span>
-              <span class="block-badge">Full access</span>
+      <div class="omni-stage">
+        <div class="omni-card" style="--d:0s; --glow-c:#2cb573">
+          <span class="omni-tag"><span class="swatch-dot" style="background:#2cb573"></span>Slack-native</span>
+          <div class="slack-mock">
+            <div class="slack-chan mono">#ops-approvals</div>
+            <div class="slack-unfurl">
+              <strong>Q3 Vendor &middot; Acme Corp</strong>
+              <small>$14,200 &middot; Ready for sign-off</small>
+              <div class="slack-btns">
+                <span class="slack-btn go">Approve</span>
+                <span class="slack-btn">Open</span>
+              </div>
             </div>
-            <div class="policy-field"><span>Contractor</span><strong>Dana Reyes</strong></div>
-            <div class="policy-field"><span>Status</span><strong>Approved</strong></div>
-            <div class="policy-field"><span>Tax ID</span><span class="mono">84-2910482</span></div>
           </div>
-          <div class="policy-pane">
-            <div class="policy-pane-head">
-              <span>External partner link</span>
-              <span class="block-badge">Policy filtered</span>
-            </div>
-            <div class="policy-field"><span>Contractor</span><strong>Dana Reyes</strong></div>
-            <div class="policy-field"><span>Status</span><strong>Approved</strong></div>
-            <div class="policy-field masked"><span>Tax ID</span><span class="mono">&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>
-          </div>
+          <p class="omni-cap">Rich unfurls, interactive actions, and Slack Lists—zero glue code.</p>
         </div>
-        <div class="policy-status">
-          <span>Shared safely &mdash; app never blocked</span>
-          <span class="mono">Lineage logged</span>
+
+        <div class="omni-card" style="--d:2.5s; --glow-c:#34b0d8">
+          <span class="omni-tag"><span class="swatch-dot" style="background:#34b0d8"></span>Native mobile &amp; App Store</span>
+          <div class="phone-mock">
+            <div class="phone-notch"></div>
+            <div class="phone-row"><span>Instant container</span><span class="phone-badge">Live today</span></div>
+            <div class="phone-row"><span>Managed store app</span><span class="phone-badge">Flat fee</span></div>
+            <div class="phone-row"><span>White-label app</span><span class="phone-badge">Your brand</span></div>
+          </div>
+          <p class="omni-cap">Three clear paths to iOS and Android—without learning Xcode.</p>
+        </div>
+
+        <div class="omni-card" style="--d:5s; --glow-c:#f0a536">
+          <span class="omni-tag"><span class="swatch-dot" style="background:#f0a536"></span>Built for your AI</span>
+          <div class="ai-mock">
+            <div class="ai-chips">
+              <span class="ai-chip" style="--d:0s">Claude</span>
+              <span class="ai-chip" style="--d:2s">ChatGPT</span>
+              <span class="ai-chip" style="--d:4s">Codex</span>
+              <span class="ai-chip" style="--d:6s">Gemini</span>
+            </div>
+            <div class="ai-call mono">&check; mcp.update_record(status: "approved")</div>
+          </div>
+          <p class="omni-cap">Build from your LLM. Every app ships MCP-ready out of the gate.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="section">
-    <div class="container two-up">
-      <article class="info-card">
+  <!-- Beat 3: Two Bold Bento Tiles — Governance + Zero Token Math -->
+  <section class="beat">
+    <div class="container bento-two">
+      <article class="bento-tile bento-sky">
         <div>
-          <h2>Bring your business together. Retire the tools you&rsquo;ve outgrown.</h2>
-          <p style="margin-top:12px">Connect Shopify, Stripe, Airtable, email, calendars, and meeting transcripts—with automatic linked data and no schema diagrams. Surround a legacy tool, migrate at your pace, and turn the old contract off when you&rsquo;re ready.</p>
+          <h3>Guardrails, not bottlenecks.</h3>
+          <p>IT keeps sensitive fields internal. Your team keeps shipping.</p>
         </div>
-        <a class="section-link" href="/how-it-works#surround-replace" style="margin-top:0">How Surround &amp; Replace works &rarr;</a>
+        <div class="mask-demo">
+          <div class="mask-row"><span>Vendor</span><strong>Acme Corp</strong></div>
+          <div class="mask-row"><span>Status</span><span class="pill pill-good">Shared externally</span></div>
+          <div class="mask-row"><span>Tax ID / SSN</span><span class="mask-val secret mono">&bull;&bull;-&bull;&bull;&bull;&bull;&bull;&bull;&bull; &middot; Internal only</span></div>
+        </div>
+        <a class="accent-link" href="/security" style="margin-top:0">Security &amp; IT governance &rarr;</a>
       </article>
-      <article class="info-card">
+
+      <article class="bento-tile bento-warm">
         <div>
-          <h2>Predictable pricing. Zero token math.</h2>
-          <p style="margin-top:12px">You shouldn&rsquo;t pay a meter every time you move a column or test an idea. Build freely, then pay clear, fixed rates only for the built-in services you actually use—payments, SMS, email, identity, or App Store publishing.</p>
+          <h3>Zero token anxiety.</h3>
+          <p>No paying per prompt just to move a column. Fixed rates for the services you use.</p>
         </div>
-        <a class="section-link" href="/pricing" style="margin-top:0">See pricing &rarr;</a>
+        <div class="token-contrast">
+          <div class="price-stat struck">
+            <span class="big mono">$$$ / token</span>
+            <small>Unpredictable build burn</small>
+          </div>
+          <div class="price-stat win">
+            <span class="big">Fixed TCO</span>
+            <small>Payments, SMS, email &amp; store</small>
+          </div>
+        </div>
+        <a class="accent-link" href="/pricing" style="margin-top:0">See pricing &rarr;</a>
       </article>
     </div>
   </section>
 
+  <!-- Closing Sunset CTA -->
   <section class="cta-band">
     <div class="cta-card">
-      <h2>Your work deserves better than a spreadsheet&mdash;or a pile of mystery code.</h2>
-      <p>Turn your next workflow into a secure, sharable app in minutes.</p>
+      <h2>Your work, sharable.</h2>
+      <p>Tell it what your team needs. Share it five minutes later.</p>
       <div class="cta-actions">
-        <a href="https://app.sharable.work/sign-up" class="btn btn-primary btn-lg auth-out">Make your work sharable</a>
-        <a href="https://app.sharable.work/" class="btn btn-primary btn-lg auth-in">Open your workspace &rarr;</a>
-        <a href="/how-it-works" class="btn btn-default btn-lg">See how it works</a>
+        <a href="https://app.sharable.work/sign-up" class="btn btn-light btn-lg auth-out">Start building free</a>
+        <a href="https://app.sharable.work/" class="btn btn-light btn-lg auth-in">Open workspace &rarr;</a>
+        <a href="/architecture" class="btn btn-ghost-light btn-lg">Inspect the architecture</a>
       </div>
     </div>
   </section>
@@ -358,25 +303,26 @@
         <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
         <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
       </a>
-      <p class="footer-tagline">Your work, sharable. Business apps built from reusable, governed building blocks.</p>
+      <p class="footer-tagline">Your work, sharable.</p>
     </div>
     <div class="footer-cols">
       <div class="footer-col">
         <h3>Product</h3>
-        <a href="/how-it-works">How it works</a>
-        <a href="/pricing">Pricing</a>
+        <a href="/publish">Publish everywhere</a>
+        <a href="/architecture">Architecture</a>
         <a href="/security">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
       </div>
       <div class="footer-col">
-        <h3>Start building</h3>
-        <a href="https://app.sharable.work/sign-up">Create a workspace</a>
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
         <a href="https://app.sharable.work/sign-in">Log in</a>
         <a href="/llms.txt">llms.txt</a>
       </div>
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>&copy; 2026 Sharable. All rights reserved.</span>
+    <span>&copy; 2026 Sharable</span>
     <span>sharable.work</span>
   </div>
 </footer>
