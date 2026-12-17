@@ -445,9 +445,10 @@ html[data-authed="true"] .auth-in {
 }
 
 .hero-copy p {
-  margin: 14px auto 0;
-  max-width: 540px;
-  font-size: clamp(0.96rem, 1.5vw, 1.08rem);
+  margin: 10px auto 0;
+  max-width: 480px;
+  font-size: clamp(0.85rem, 1.05vw, 0.92rem);
+  line-height: 1.5;
   color: var(--secondary);
 }
 
