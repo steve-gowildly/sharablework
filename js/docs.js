@@ -221,4 +221,217 @@
       });
     }
   }
+
+  // ---- 7. Course-Style Guides Progress Tracking (localStorage)
+  var PROGRESS_KEY = 'sharable-guides-progress';
+  var GUIDE_LIST = [
+    { slug: 'getting-started', num: '01', title: 'Getting started' },
+    { slug: 'design-mode', num: '02', title: 'Shaping your app in Design Mode' },
+    { slug: 'data-and-rules', num: '03', title: 'Organizing data, formulas & rules' },
+    { slug: 'dashboards-and-forms', num: '04', title: 'Dashboards, forms & public pages' },
+    { slug: 'sharing-and-roles', num: '05', title: 'Sharing, roles & team access' },
+    { slug: 'ai-and-mcp', num: '06', title: 'Working with AI assistants (MCP)' },
+    { slug: 'connections-and-flows', num: '07', title: 'Connected systems & Data flows' },
+    { slug: 'library-and-reuse', num: '08', title: 'Shared building blocks & scaling' },
+    { slug: 'governance-and-inspect', num: '09', title: 'Governance, 3D Inspect & enterprise setup' }
+  ];
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveProgress(map) {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function countDone(map) {
+    return GUIDE_LIST.reduce(function (acc, g) {
+      return acc + (map[g.slug] ? 1 : 0);
+    }, 0);
+  }
+
+  function renderCourseUI() {
+    var map = loadProgress();
+    var total = GUIDE_LIST.length;
+    var done = countDone(map);
+    var pct = Math.round((done / total) * 100);
+
+    // Update sidebar guide links & compact progress bar
+    document.querySelectorAll('[data-guide-nav]').forEach(function (link) {
+      var slug = link.getAttribute('data-guide-nav');
+      var num = link.getAttribute('data-guide-num') || '';
+      var isDone = Boolean(map[slug]);
+      link.classList.toggle('is-done', isDone);
+      var badge = link.querySelector('.nav-step-num');
+      if (badge) badge.textContent = isDone ? '✓' : num;
+    });
+
+    var sideCount = document.getElementById('sidenavProgressCount');
+    var sideFill = document.getElementById('sidenavProgressFill');
+    if (sideCount) sideCount.textContent = done + ' / ' + total;
+    if (sideFill) sideFill.style.width = pct + '%';
+
+    // Update Curriculum Hub (/docs/guides)
+    var hubCard = document.getElementById('courseProgressCard');
+    if (hubCard) {
+      hubCard.classList.toggle('is-all-done', done === total);
+      var hubCount = document.getElementById('cpCount');
+      var hubFill = document.getElementById('cpFill');
+      var hubSub = document.getElementById('cpSub');
+      var hubCta = document.getElementById('cpCta');
+      var hubReset = document.getElementById('cpReset');
+
+      if (hubCount) {
+        hubCount.textContent = done === total
+          ? 'All ' + total + ' guides completed'
+          : done + ' of ' + total + ' guides completed';
+      }
+      if (hubFill) hubFill.style.width = pct + '%';
+
+      var nextGuide = GUIDE_LIST.find(function (g) { return !map[g.slug]; });
+      if (hubSub) {
+        if (done === 0) {
+          hubSub.textContent = 'Work through the guides in order, or jump straight to the topic your team needs today.';
+        } else if (done === total) {
+          hubSub.textContent = 'You have finished the full Sharable learning path. Your workspace is ready for Monday morning.';
+        } else {
+          hubSub.textContent = 'Up next: Guide ' + nextGuide.num + ' — ' + nextGuide.title + '.';
+        }
+      }
+      if (hubCta) {
+        if (done === 0) {
+          hubCta.href = '/docs/guides/' + GUIDE_LIST[0].slug;
+          hubCta.innerHTML = 'Start Guide 01 <span aria-hidden="true">&rarr;</span>';
+        } else if (nextGuide) {
+          hubCta.href = '/docs/guides/' + nextGuide.slug;
+          hubCta.innerHTML = 'Continue: Guide ' + nextGuide.num + ' <span aria-hidden="true">&rarr;</span>';
+        } else {
+          hubCta.href = '/docs/reference';
+          hubCta.innerHTML = 'Browse Feature Reference <span aria-hidden="true">&rarr;</span>';
+        }
+      }
+      if (hubReset) hubReset.hidden = done === 0;
+
+      document.querySelectorAll('[data-course-card]').forEach(function (card) {
+        var slug = card.getAttribute('data-course-card');
+        var num = card.getAttribute('data-course-num') || '';
+        var isDone = Boolean(map[slug]);
+        card.classList.toggle('is-done', isDone);
+        var numEl = card.querySelector('.cc-num');
+        var stateEl = card.querySelector('.cc-state');
+        if (numEl) numEl.textContent = isDone ? '✓' : num;
+        if (stateEl) stateEl.textContent = isDone ? 'Completed — review guide' : 'Start guide';
+      });
+    }
+
+    // Update Individual Guide Page completion card & header pill
+    var guideCard = document.getElementById('guideCompleteCard');
+    if (guideCard) {
+      var slug = guideCard.getAttribute('data-guide-slug');
+      var num = guideCard.getAttribute('data-guide-num');
+      var nextUrl = guideCard.getAttribute('data-next-url');
+      var nextLabel = guideCard.getAttribute('data-next-label');
+      var isDone = Boolean(map[slug]);
+
+      guideCard.classList.toggle('is-done', isDone);
+      var pill = document.getElementById('guideDonePill');
+      if (pill) pill.hidden = !isDone;
+
+      var statusEl = document.getElementById('gcStatus');
+      var headingEl = document.getElementById('gcHeading');
+      var bodyEl = document.getElementById('gcBody');
+      var toggleBtn = document.getElementById('gcToggleBtn');
+      var nextBtn = document.getElementById('gcNextBtn');
+
+      if (statusEl) {
+        statusEl.textContent = isDone
+          ? 'Completed · ' + done + ' of ' + total + ' guides done'
+          : 'Guide ' + num + ' of 0' + total + ' · ' + done + ' completed so far';
+      }
+      if (headingEl) {
+        if (done === total && isDone) {
+          headingEl.textContent = 'You completed all ' + total + ' Sharable guides.';
+        } else if (isDone) {
+          headingEl.textContent = 'Guide ' + num + ' complete.';
+        } else {
+          headingEl.textContent = 'Ready to mark Guide ' + num + ' complete?';
+        }
+      }
+      if (bodyEl) {
+        if (done === total && isDone) {
+          bodyEl.textContent = 'You now have the full playbook—from first prompt to enterprise governance. Keep the Feature Reference handy whenever you need a quick lookup.';
+        } else if (isDone) {
+          bodyEl.textContent = nextLabel
+            ? 'Nice work. Continue to ' + nextLabel + ' whenever you are ready.'
+            : 'Nice work. Head back to the curriculum overview or explore the Feature Reference.';
+        } else {
+          bodyEl.textContent = 'Mark this guide done to keep track of where you are in the learning path.';
+        }
+      }
+      if (toggleBtn) {
+        toggleBtn.textContent = isDone ? 'Completed ✓ (click to undo)' : 'Mark complete';
+        toggleBtn.className = isDone ? 'btn btn-done' : 'btn btn-default';
+        toggleBtn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      }
+      if (nextBtn && nextUrl) {
+        nextBtn.innerHTML = isDone
+          ? 'Continue to ' + nextLabel + ' <span aria-hidden="true">&rarr;</span>'
+          : 'Complete &amp; continue to ' + nextLabel + ' <span aria-hidden="true">&rarr;</span>';
+      }
+    }
+  }
+
+  // Bind buttons once
+  var resetBtn = document.getElementById('cpReset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      saveProgress({});
+      renderCourseUI();
+    });
+  }
+
+  var guideCardEl = document.getElementById('guideCompleteCard');
+  if (guideCardEl) {
+    var currentSlug = guideCardEl.getAttribute('data-guide-slug');
+    var toggleBtnEl = document.getElementById('gcToggleBtn');
+    var nextBtnEl = document.getElementById('gcNextBtn');
+
+    if (toggleBtnEl) {
+      toggleBtnEl.addEventListener('click', function () {
+        var map = loadProgress();
+        if (map[currentSlug]) {
+          delete map[currentSlug];
+        } else {
+          map[currentSlug] = new Date().toISOString().slice(0, 10);
+        }
+        saveProgress(map);
+        renderCourseUI();
+      });
+    }
+
+    if (nextBtnEl) {
+      nextBtnEl.addEventListener('click', function () {
+        var map = loadProgress();
+        if (!map[currentSlug]) {
+          map[currentSlug] = new Date().toISOString().slice(0, 10);
+          saveProgress(map);
+        }
+      });
+    }
+  }
+
+  if (document.getElementById('courseProgressCard') || document.getElementById('guideCompleteCard') || document.querySelector('[data-guide-nav]')) {
+    renderCourseUI();
+    window.addEventListener('storage', function (e) {
+      if (e.key === PROGRESS_KEY) renderCourseUI();
+    });
+  }
 })();
