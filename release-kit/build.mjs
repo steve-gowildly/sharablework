@@ -13,6 +13,7 @@
  *   node release-kit/build.mjs --out dist     # stamp + assemble clean deploy output in dist/
  *   node release-kit/build.mjs --check        # exit 1 if any tracked file would change
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -124,6 +125,19 @@ function metaBlock(rec) {
   return lines.join('\n');
 }
 
+function assetHash(relPath) {
+  const buf = fs.readFileSync(path.join(ROOT, relPath));
+  return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+}
+
+function versionAssets(html) {
+  const cssV = assetHash('css/site.css');
+  const jsV = assetHash('js/site.js');
+  return html
+    .replace(/(href="\/css\/site\.css)(?:\?v=[a-f0-9]+)?(")/g, `$1?v=${cssV}$2`)
+    .replace(/(src="\/js\/site\.js)(?:\?v=[a-f0-9]+)?(")/g, `$1?v=${jsV}$2`);
+}
+
 function stampPage(html, rec) {
   const warnings = [];
   let next = html;
@@ -138,6 +152,7 @@ function stampPage(html, rec) {
     [next, ok] = stampRegion(next, `partial:${name}`, applyAriaCurrent(loadPartial(name), rec.path));
     if (!ok) warnings.push(`${rec.path}: missing region partial:${name}`);
   }
+  next = versionAssets(next);
   return [next, warnings];
 }
 

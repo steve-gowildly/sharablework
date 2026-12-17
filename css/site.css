@@ -535,7 +535,7 @@ html[data-authed="true"] .auth-in {
   cursor: not-allowed;
 }
 
-.hero-scroll-btn {
+.sharable-hero-card > .hero-scroll-btn {
   position: absolute;
   z-index: 2;
   bottom: 20px;
@@ -553,7 +553,7 @@ html[data-authed="true"] .auth-in {
   transition: background-color 160ms ease, color 160ms ease;
   animation: hero-chevron-float 2.8s ease-in-out infinite;
 }
-.hero-scroll-btn:hover {
+.sharable-hero-card > .hero-scroll-btn:hover {
   background: color-mix(in srgb, var(--surface) 45%, transparent);
   color: var(--fg);
 }
