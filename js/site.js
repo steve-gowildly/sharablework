@@ -175,21 +175,7 @@
     if (input.value.trim()) goToApp(input.value);
   });
 
-  // Quick-pick idea chips if present
-  document.querySelectorAll('[data-prompt-pick]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      input.value = btn.getAttribute('data-prompt-pick') || '';
-      resize();
-      updateControls();
-      input.focus();
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
-      }
-    });
-  });
-
-  // Smooth scroll cue below the hero card
+  // Smooth scroll cue inside the bottom of the hero card
   var cue = document.getElementById('scrollCue');
   var below = document.getElementById('below-fold');
   if (cue && below) {
