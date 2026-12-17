@@ -25,17 +25,40 @@
     return;
   }
 
-  // ---- Theme toggle
+  // ---- Theme toggle + OS preference sync
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.appendChild(meta);
+    }
+    meta.content = theme === 'dark' ? '#160c1a' : '#faf7f5';
+  }
+
   var themeBtn = document.getElementById('themeToggle');
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       var next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
+      applyTheme(next);
       try {
         localStorage.setItem('sharable-theme', next);
       } catch (e) {}
     });
+  }
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onPrefChange = function (e) {
+      try {
+        var saved = localStorage.getItem('sharable-theme');
+        if (saved === 'light' || saved === 'dark') return;
+      } catch (err) {}
+      applyTheme(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onPrefChange);
   }
 
   // ---- Mobile drawer

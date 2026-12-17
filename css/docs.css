@@ -1,24 +1,23 @@
 /* ==========================================================================
    Sharable Documentation — Guides, Feature Reference & API Reference
-   Inherits brand tokens from /css/site.css (warm paper / plum-black / berry
-   + five-petal semantic palette). Code panels stay deep plum-night in both
-   themes for high-contrast readability (Stripe-style reference pattern).
+   Explicit Light and Dark mode palettes mirroring /css/site.css and
+   ds0-platform/packages/ui/src/theme/tokens.ts.
    ========================================================================== */
 
 :root,
 :root[data-theme="light"] {
   --doc-link: var(--berry);
   --doc-link-hover: var(--berry-hover);
-  --doc-chip-get: #0d7ea2;
-  --doc-chip-get-bg: rgb(52 176 216 / 0.11);
-  --doc-chip-post: #1d8a55;
-  --doc-chip-post-bg: rgb(44 181 115 / 0.11);
-  --doc-chip-patch: #ad6808;
-  --doc-chip-patch-bg: rgb(240 165 54 / 0.14);
-  --doc-chip-del: #c9244d;
-  --doc-chip-del-bg: rgb(224 55 96 / 0.11);
+  --doc-chip-get: #0c6f91;
+  --doc-chip-get-bg: rgb(52 176 216 / 0.12);
+  --doc-chip-post: #167a48;
+  --doc-chip-post-bg: rgb(44 181 115 / 0.12);
+  --doc-chip-patch: #a85f06;
+  --doc-chip-patch-bg: rgb(240 165 54 / 0.16);
+  --doc-chip-del: #c4234b;
+  --doc-chip-del-bg: rgb(224 55 96 / 0.12);
   --doc-chip-mcp: var(--berry);
-  --doc-chip-mcp-bg: rgb(136 49 131 / 0.11);
+  --doc-chip-mcp-bg: rgb(136 49 131 / 0.12);
 
   --doc-warn-bg: #fdf5e7;
   --doc-warn-border: #e7c27c;
@@ -29,17 +28,19 @@
   --doc-tip-border: #a6dfc2;
   --doc-tip-fg: #135737;
 
-  /* Code panels stay dark plum-night in both themes */
-  --code-bg: #1a0d21;
-  --code-bar: #23122c;
-  --code-border: #3a2246;
-  --code-ink: #f2e9f6;
-  --code-dim: #927b9e;
-  --code-kw: #d995e3;
-  --code-st: #66dfa4;
-  --code-num: #f7be6d;
-  --code-key: #78d1ee;
-  --code-fn: #f27a98;
+  /* Light-mode code panels: warm plum-tinted paper with WCAG AA syntax tokens */
+  --code-bg: #f7f2f5;
+  --code-bar: #efe8f1;
+  --code-border: #e0d3e4;
+  --code-ink: #240d2a;
+  --code-dim: #76617d;
+  --code-hover-bg: rgb(56 21 64 / 0.06);
+  --code-hover-border: #bda9c4;
+  --code-kw: #883183;
+  --code-st: #167a48;
+  --code-num: #a85f06;
+  --code-key: #0b6e91;
+  --code-fn: #c4234b;
 }
 
 :root[data-theme="dark"] {
@@ -65,9 +66,19 @@
   --doc-tip-border: #245a40;
   --doc-tip-fg: #8ce5b8;
 
+  /* Dark-mode code panels: deep plum-black with luminous 5-petal tokens */
   --code-bg: #120817;
   --code-bar: #1c0e23;
   --code-border: #362041;
+  --code-ink: #f2e9f6;
+  --code-dim: #9b85a6;
+  --code-hover-bg: rgb(255 255 255 / 0.06);
+  --code-hover-border: #5b3b6b;
+  --code-kw: #d995e3;
+  --code-st: #66dfa4;
+  --code-num: #f7be6d;
+  --code-key: #78d1ee;
+  --code-fn: #f27a98;
 }
 
 html {
@@ -149,11 +160,13 @@ html {
 .docs-hub-banner {
   border-radius: 24px;
   padding: clamp(40px, 6vw, 68px) clamp(24px, 5vw, 56px);
+  border: 1px solid var(--border);
   background:
-    radial-gradient(60% 100% at 92% 10%, rgb(240 165 54 / 0.2), transparent 62%),
-    radial-gradient(50% 90% at 10% 95%, rgb(52 176 216 / 0.16), transparent 60%),
-    var(--plum);
-  color: #ffffff;
+    radial-gradient(65% 100% at 92% 10%, rgb(240 165 54 / 0.24), transparent 62%),
+    radial-gradient(55% 95% at 10% 95%, rgb(52 176 216 / 0.2), transparent 60%),
+    radial-gradient(50% 80% at 55% 100%, rgb(165 93 191 / 0.14), transparent 60%),
+    var(--surface);
+  color: var(--fg);
 }
 
 .docs-hub-banner h1 {
@@ -170,8 +183,16 @@ html {
   margin: 0;
   max-width: 58ch;
   font-size: clamp(1rem, 1.4vw, 1.12rem);
-  color: rgb(255 255 255 / 0.82);
+  color: var(--secondary);
   line-height: 1.6;
+}
+
+:root[data-theme="dark"] .docs-hub-banner {
+  background:
+    radial-gradient(60% 100% at 92% 10%, rgb(138 90 34 / 0.55), transparent 62%),
+    radial-gradient(50% 90% at 10% 95%, rgb(31 74 94 / 0.5), transparent 60%),
+    var(--plum);
+  color: var(--fg);
 }
 
 .docs-hub-grid {
@@ -1006,12 +1027,12 @@ h3.op-name {
 }
 .code-copy:hover {
   color: var(--code-ink);
-  border-color: #5b3b6b;
-  background: rgb(255 255 255 / 0.05);
+  border-color: var(--code-hover-border);
+  background: var(--code-hover-bg);
 }
 .code-copy.copied {
   color: var(--code-st);
-  border-color: rgb(102 223 164 / 0.4);
+  border-color: color-mix(in oklab, var(--code-st) 45%, transparent);
 }
 
 .code pre {
