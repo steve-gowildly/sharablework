@@ -91,7 +91,9 @@ function stampRegion(html, name, content) {
 function applyAriaCurrent(fragment, pagePath) {
   if (pagePath === '/') return fragment;
   return fragment.replace(/<a href="([^"]+)">/g, (m, href) =>
-    href === pagePath ? `<a href="${href}" aria-current="page">` : m,
+    href === pagePath || (href !== '/' && pagePath.startsWith(href + '/'))
+      ? `<a href="${href}" aria-current="page">`
+      : m,
   );
 }
 
@@ -133,9 +135,18 @@ function assetHash(relPath) {
 function versionAssets(html) {
   const cssV = assetHash('css/site.css');
   const jsV = assetHash('js/site.js');
-  return html
+  let out = html
     .replace(/(href="\/css\/site\.css)(?:\?v=[a-f0-9]+)?(")/g, `$1?v=${cssV}$2`)
     .replace(/(src="\/js\/site\.js)(?:\?v=[a-f0-9]+)?(")/g, `$1?v=${jsV}$2`);
+  if (fs.existsSync(path.join(ROOT, 'css/docs.css'))) {
+    const docsCssV = assetHash('css/docs.css');
+    out = out.replace(/(href="\/css\/docs\.css)(?:\?v=[a-f0-9]+)?(")/g, `$1?v=${docsCssV}$2`);
+  }
+  if (fs.existsSync(path.join(ROOT, 'js/docs.js'))) {
+    const docsJsV = assetHash('js/docs.js');
+    out = out.replace(/(src="\/js\/docs\.js)(?:\?v=[a-f0-9]+)?(")/g, `$1?v=${docsJsV}$2`);
+  }
+  return out;
 }
 
 function stampPage(html, rec) {

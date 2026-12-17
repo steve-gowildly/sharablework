@@ -33,5 +33,33 @@
     "description": "Zero token math. Build freely and pay clear, fixed rates only for built-in services and native App Store publishing tiers.",
     "sitemap": true,
     "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/docs",
+    "title": "Documentation — Sharable",
+    "description": "Step-by-step guides, feature reference, and developer API documentation for building, governing, and sharing apps on Sharable.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/docs/guides",
+    "title": "Guides — Sharable Documentation",
+    "description": "Non-technical, step-by-step guides to setting up Sharable, building your first app, shaping views in Design Mode, sharing safely, connecting systems, and governing data.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/docs/reference",
+    "title": "Feature Reference — Sharable Documentation",
+    "description": "Plain-English reference documentation for every Sharable feature, field type, view, sharing policy, Data rule, MCP surface, and 3D Inspect tool.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
+  },
+  {
+    "path": "/docs/api",
+    "title": "API & Developer Reference — Sharable Documentation",
+    "description": "Developer reference for Sharable's per-app REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package spec, CLI, and TypeScript SDKs.",
+    "sitemap": true,
+    "lastmod": "2026-12-16"
   }
 ]

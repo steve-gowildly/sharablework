@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @partial:head-start -->
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('sharable-theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (/(?:^|;\s*)sharable_authed=1(?:;|$)/.test(document.cookie)) {
+      document.documentElement.setAttribute('data-authed', 'true');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- /@partial:head-start -->
+<!-- @meta -->
+<title>Guides — Sharable Documentation</title>
+<link rel="canonical" href="https://sharable.work/docs/guides"/>
+<meta name="description" content="Non-technical, step-by-step guides to setting up Sharable, building your first app, shaping views in Design Mode, sharing safely, connecting systems, and governing data."/>
+<meta property="og:site_name" content="Sharable"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sharable.work/docs/guides"/>
+<meta property="og:title" content="Guides — Sharable Documentation"/>
+<meta property="og:description" content="Non-technical, step-by-step guides to setting up Sharable, building your first app, shaping views in Design Mode, sharing safely, connecting systems, and governing data."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Guides — Sharable Documentation"/>
+<meta name="twitter:description" content="Non-technical, step-by-step guides to setting up Sharable, building your first app, shaping views in Design Mode, sharing safely, connecting systems, and governing data."/>
+<!-- /@meta -->
+<!-- @partial:head-common -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<meta name="theme-color" content="#faf7f5" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#160c1a" media="(prefers-color-scheme: dark)"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/site.css?v=197a5473"/>
+<!-- /@partial:head-common -->
+<link rel="stylesheet" href="/css/docs.css?v=198c7229"/>
+</head>
+<body>
+<!-- @partial:header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link" aria-label="Sharable home">
+      <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="28" width="128"/>
+      <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="28" width="128"/>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light or dark mode">
+        <svg class="ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>
+      </button>
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace <span aria-hidden="true">&rarr;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="mobileDrawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-label="Navigation menu">
+    <nav class="drawer-nav" aria-label="Mobile navigation">
+      <a href="/publish">Publish</a>
+      <a href="/architecture">Architecture</a>
+      <a href="/security">Security</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs" aria-current="page">Docs</a>
+    </nav>
+    <div class="drawer-actions">
+      <a href="https://app.sharable.work/sign-in" class="btn btn-default auth-out">Log in</a>
+      <a href="https://app.sharable.work/sign-up" class="btn btn-primary auth-out">Get started</a>
+      <a href="https://app.sharable.work/" class="btn btn-primary auth-in">Open workspace &rarr;</a>
+    </div>
+  </div>
+</div>
+<!-- /@partial:header -->
+
+<div class="docs-subbar">
+  <div class="docs-subbar-inner">
+    <nav class="docs-tracks" aria-label="Documentation sections">
+      <a href="/docs">Overview</a>
+      <a href="/docs/guides" aria-current="page">Guides</a>
+      <a href="/docs/reference">Feature Reference</a>
+      <a href="/docs/api">API &amp; Developers</a>
+    </nav>
+    <button class="docs-toc-toggle" id="docTocToggle" type="button" aria-expanded="false">On this page</button>
+  </div>
+</div>
+
+<div class="doc-shell">
+  <nav class="doc-sidenav" aria-label="Guide contents">
+    <div class="doc-nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="docNavSearch" type="search" placeholder="Filter guides..." aria-label="Filter guides"/>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Start here</h4>
+      <a href="#getting-started"><span class="nav-step-num">01</span> Getting started</a>
+      <a href="#design-mode"><span class="nav-step-num">02</span> Shaping your app in Design Mode</a>
+      <a href="#data-and-rules"><span class="nav-step-num">03</span> Organizing data, formulas &amp; rules</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Share &amp; collaborate</h4>
+      <a href="#dashboards-and-forms"><span class="nav-step-num">04</span> Dashboards, forms &amp; public pages</a>
+      <a href="#sharing-and-roles"><span class="nav-step-num">05</span> Sharing, roles &amp; team access</a>
+      <a href="#ai-and-mcp"><span class="nav-step-num">06</span> Working with AI assistants (MCP)</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Scale &amp; govern</h4>
+      <a href="#connections-and-flows"><span class="nav-step-num">07</span> Connected systems &amp; Data flows</a>
+      <a href="#library-and-reuse"><span class="nav-step-num">08</span> Shared building blocks &amp; scaling</a>
+      <a href="#governance-and-inspect"><span class="nav-step-num">09</span> Governance, 3D Inspect &amp; enterprise setup</a>
+    </div>
+
+    <div class="doc-nav-group">
+      <h4>Other docs</h4>
+      <a href="/docs/reference">Feature Reference &rarr;</a>
+      <a href="/docs/api">API &amp; Developers &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="doc-main" id="main">
+    <div class="doc-hero">
+      <h1>Sharable Guides</h1>
+      <p class="doc-lead">Step-by-step guides for setting up your workspace, building real operational apps from reusable building blocks, and sharing them safely with your team—and your AI.</p>
+      <div class="doc-meta-strip">
+        <span class="doc-pill"><strong>Audience:</strong> Business builders &amp; ops leads</span>
+        <span class="doc-pill"><strong>Coding required:</strong> None</span>
+        <span class="doc-pill"><strong>Progression:</strong> Basics &rarr; Enterprise</span>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 01: GETTING STARTED                                          -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="getting-started">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 01</span>
+          <h2>Getting started</h2>
+        </div>
+        <p class="sect-intro">Go from a blank workspace to a working, published app in about five minutes. Start with one workflow; connect the rest when you are ready.</p>
+
+        <h3>1. Create your account and workspace</h3>
+        <p>Head to <a href="https://app.sharable.work/sign-up">app.sharable.work</a> and sign up with your work email. You can sign in with a password, a one-click email link, or a 6-digit email code—and if your company already configured single sign-on, pick <strong>Sign in with your company account</strong>.</p>
+        <p>Sharable automatically creates your personal workspace on sign-up. You can rename it and pick a backdrop anytime under <strong>Workspace &rarr; Appearance</strong> (the default <em>Sunset Mist</em> backdrop is purely for your workspace shell; each app gets its own look and feel).</p>
+
+        <div class="callout tip">
+          <p><strong>Starting from sharable.work?</strong> If you typed an app idea into the prompt box on the homepage before signing up, Sharable carries it straight across sign-up and opens the builder with your idea ready to go.</p>
+        </div>
+
+        <h3>2. Pick how you want to start</h3>
+        <p>From Workspace Home, you have three ways to start your first app—all three produce the exact same maintained building blocks:</p>
+
+        <div class="doc-card-grid">
+          <div class="doc-mini-card">
+            <h4>Describe an idea</h4>
+            <p>Tell the assistant what your team tracks in plain English. It asks at most a few quick clarifying questions, proposes a plain-English plan, and builds your tables, rules, views, and sample rows.</p>
+          </div>
+          <div class="doc-mini-card">
+            <h4>Start from a template</h4>
+            <p>Click the Templates button on Workspace Home to install one of 7 ready-made apps—<strong>Simple CRM</strong>, <strong>Bookings</strong>, <strong>Inventory</strong>, <strong>Project tracker</strong>, <strong>Client portal</strong>, <strong>Survey</strong>, or <strong>Sales dashboard</strong>—complete with realistic sample data.</p>
+          </div>
+          <div class="doc-mini-card">
+            <h4>Upload a spreadsheet</h4>
+            <p>Attach a <code>.csv</code>, <code>.tsv</code>, or Excel <code>.xlsx</code> file (up to 20 MB and 10,000 rows) directly in the Build chat. Sharable infers column types, choices, and sensitive fields automatically—and keeps your real rows intact.</p>
+          </div>
+          <div class="doc-mini-card">
+            <h4>Build from Claude</h4>
+            <p>Already working in Claude? Connect the Sharable Builder MCP and build the entire app from your Claude conversation. See <a href="#ai-and-mcp">Guide 06</a> for setup.</p>
+          </div>
+        </div>
+
+        <div class="prompt-example">
+          <span class="pe-label">Example first prompt</span>
+          <p>&ldquo;Build an expense approval app for a 15-person team. Employees submit expenses with amount, category, receipt file, and date. Anything over $500 needs manager approval before it can be marked Paid. Give managers a board grouped by status and a monthly spend summary.&rdquo;</p>
+        </div>
+
+        <h3>3. Review the plan, try the preview, and publish</h3>
+        <ol class="doc-steps">
+          <li>
+            <strong>Approve the plan</strong>
+            <p>Before changing anything, the assistant summarizes what it will build—the tables, columns, checks before saving, views, and who can open it. Click <strong>Build it</strong> (or reply with tweaks). Every app starts <strong>only you</strong> so nothing leaks while you work.</p>
+          </li>
+          <li>
+            <strong>Try it in the live preview</strong>
+            <p>Your working app appears on the right side of the Build screen. Click rows to open the slide-over peek panel, double-click any cell to edit inline, switch between <strong>Table</strong> and <strong>Board</strong> modes, or press <code>⌘K</code> to jump anywhere. New tables come pre-filled with sample rows marked as samples so you can test right away—and clear them with one request when real data arrives.</p>
+          </li>
+          <li>
+            <strong>Undo anything, anytime</strong>
+            <p>Every change the assistant makes is logged to the conversation. If an experiment misses the mark, undo it from the chat without losing earlier work.</p>
+          </li>
+          <li>
+            <strong>Click Publish when it holds up</strong>
+            <p>Draft changes stay private in preview until you click <strong>Publish</strong> in the top bar. Sharable checks the entire app for broken references or rule conflicts, creates immutable <strong>Version 1</strong>, and gives you a live link. If something fails a check, click <strong>Fix with AI</strong> to resolve it automatically.</p>
+          </li>
+        </ol>
+
+        <div class="callout">
+          <p><strong>Need to roll back?</strong> Open <strong>App options (&hellip;) &rarr; Versions</strong> and click <strong>Restore</strong> on any earlier version. It becomes live immediately—no data is lost.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 02: DESIGN MODE & LOOK AND FEEL                              -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="design-mode">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 02</span>
+          <h2>Shaping your app in Design Mode</h2>
+        </div>
+        <p class="sect-intro">You do not have to prompt the AI just to move a column or change an accent color. Switch on Design Mode and adjust your app directly with instant visual feedback.</p>
+
+        <h3>Switching on Edit (Design Mode)</h3>
+        <p>In the top bar above your preview card, flip the <strong>Edit</strong> switch on. Edit handles appear on lists, detail views, forms, fields, and dashboard blocks. On any page, you can drag blocks to reorder them, grab a corner handle to resize a block across the 12-column grid, or click a block to open its inline settings popover.</p>
+
+        <h3>Choosing a look and feel</h3>
+        <p>Click <strong>App settings &rarr; Look and feel</strong> to style your app without writing a line of CSS. Every color scale is generated automatically and checked for accessible 4.5:1 text contrast—so you cannot accidentally make a button unreadable.</p>
+
+        <ul>
+          <li><strong>Personality:</strong> Pick <strong>Calm</strong>, <strong>Professional</strong>, <strong>Playful</strong>, or <strong>Bold</strong>. This sets the overall visual rhythm and motion feel (for instance, <em>Playful</em> adds lively springs and a subtle celebration when a card moves to Done).</li>
+          <li><strong>Accent &amp; neutral:</strong> Choose from 16 built-in palettes or enter your company&rsquo;s exact hex color (<code>#rrggbb</code>), paired with <em>plum</em>, <em>slate</em>, <em>stone</em>, or <em>zinc</em> neutrals.</li>
+          <li><strong>Corners, spacing &amp; font:</strong> Adjust corner radius (<em>none</em> to <em>full</em>), density (<em>compact</em>, <em>comfortable</em>, <em>spacious</em>), typography (<em>Inter</em>, <em>Geist</em>, <em>Rounded</em>, <em>Serif</em>, <em>Mono</em>), light/dark/auto mode, and upload your logo.</li>
+        </ul>
+
+        <div class="callout tip">
+          <p><strong>Set your company default once:</strong> Workspace admins can set a workspace brand accent and font under <strong>Workspace &rarr; Appearance</strong> so every new app starts on-brand automatically.</p>
+        </div>
+
+        <h3>Picking the right view for the work</h3>
+        <p>Every list view supports up to four modes—switch them on in <strong>App settings &rarr; Lists</strong> or ask the assistant:</p>
+        <ul>
+          <li><strong>Table:</strong> Spreadsheet-speed grid with pinned headers, inline editing, keyboard navigation, multi-cell paste straight from Excel or Google Sheets, <code>⌘Z</code> undo, column totals (<em>Total</em>, <em>Average</em>, <em>Lowest</em>, <em>Highest</em>), and conditional row highlights.</li>
+          <li><strong>Board:</strong> Kanban columns grouped by a Choice, Link, or Yes/No field. Drag cards between columns to update status.</li>
+          <li><strong>Calendar:</strong> Month or week view driven by a start date (and optional end date). Drag events to reschedule; on phones, it automatically adapts to a clean agenda view.</li>
+          <li><strong>Cards:</strong> Visual grid ideal for directories, catalogs, or records with images—and the automatic mobile layout for lists on smaller screens.</li>
+        </ul>
+
+        <h3>Organizing the Menu and running &ldquo;Polish this app&rdquo;</h3>
+        <p>Open <strong>App settings &rarr; Menu</strong> to reorder pages, views, collapsible groups, and external links, and pick icons for each entry. When your app feels close, ask the assistant to <strong>Polish this app</strong>—it runs Sharable&rsquo;s built-in design checklist (checking column counts, meaningful choice colors, empty states, and navigation clarity) and fixes rough edges before you share it.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 03: DATA, FORMULAS & RULES                                   -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="data-and-rules">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 03</span>
+          <h2>Organizing data, formulas &amp; rules</h2>
+        </div>
+        <p class="sect-intro">Understanding two simple concepts—Tables and Data types—unlocks the real power of Sharable&rsquo;s building blocks.</p>
+
+        <h3>Tables vs. Data types</h3>
+        <p>A <strong>Table</strong> is where rows actually live (inside Sharable, synced from another system, or read live from Salesforce/Snowflake). A <strong>Data type</strong> is how an app sees and governs that table—which fields are visible, which checks run before saving, how each record&rsquo;s title reads, and what AI assistants are allowed to do with it.</p>
+        <p>Why separate them? Because your Sales app and your Finance app can both work on the same <em>Accounts</em> table while showing different columns, applying different rules, and hiding fields that do not belong on the other team&rsquo;s screen.</p>
+
+        <h3>Linking tables together</h3>
+        <p>To relate two tables—say, linking every <em>Deal</em> to a <em>Company</em>, or assigning every <em>Task</em> to a teammate—add a <strong>Link to another table</strong> field (or point it at workspace people). Sharable automatically renders searchable pickers on forms, clickable badges in tables, and reverse <strong>Related</strong> lists inside each record&rsquo;s detail view.</p>
+
+        <h3>Adding Calculated fields (no formula syntax required)</h3>
+        <p>Open <strong>App settings &rarr; Calculated fields</strong> (or ask the assistant) to add fields that compute themselves whenever a row changes—like <em>Net total</em> after discount, <em>Days until renewal</em>, or a <em>Priority tier</em> label. You have two effortless ways to build them:</p>
+        <ul>
+          <li><strong>Guided templates:</strong> Pick from <em>Add, subtract, multiply or divide</em>, <em>Days between two dates</em>, <em>A value that depends on conditions</em>, or <em>Combine text</em>.</li>
+          <li><strong>Plain-English AI formula:</strong> Describe what you want (&ldquo;10% commission if the deal is over $25,000, otherwise 5%&rdquo;) and Sharable generates and verifies the formula for you.</li>
+        </ul>
+        <p>Standard calculated fields are stored when a record saves—so you can sort, filter, and chart them just like normal columns. (Date-relative formulas like &ldquo;days since today&rdquo; recalculate on the fly every time you open the screen.)</p>
+
+        <h3>Adding Checks before saving</h3>
+        <p>Spreadsheets let anyone type anything anywhere. Sharable lets you enforce business rules right at the moment someone hits Save. Under <strong>App settings &rarr; Checks before saving</strong>, add plain-English rules like:</p>
+        <ul>
+          <li>&ldquo;A deal marked <em>Lost</em> must include a <em>Lost reason</em>.&rdquo;</li>
+          <li>&ldquo;End date cannot be earlier than start date.&rdquo;</li>
+          <li>&ldquo;Discount cannot exceed 30% unless approved.&rdquo;</li>
+        </ul>
+        <p>You can also show or require fields conditionally—for example, only showing the <em>Reason</em> field once <em>Status</em> changes to <em>Rejected</em>. And because checks live on the Data type, they are enforced everywhere: in the web app, in public forms, in the Data API, and when an AI assistant tries to save a record.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 04: DASHBOARDS, FORMS & PUBLIC PAGES                         -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="dashboards-and-forms">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 04</span>
+          <h2>Dashboards, forms &amp; public pages</h2>
+        </div>
+        <p class="sect-intro">Once your lists are working smoothly, turn them into executive summaries, intake forms for outsiders, and clean public pages—all inside the same app.</p>
+
+        <h3>Building a live dashboard</h3>
+        <ol class="doc-steps">
+          <li>
+            <strong>Define what to measure (Summaries)</strong>
+            <p>Ask the assistant for the numbers and trends you want—for example, &ldquo;Add a dashboard showing total open pipeline, win rate, deals by stage as a bar chart, and monthly revenue as a line chart.&rdquo; Behind the scenes, Sharable creates reusable <strong>Summaries</strong> (counts, sums, averages, min/max grouped by field or by day/week/month/quarter/year).</p>
+          </li>
+          <li>
+            <strong>Arrange blocks on the 12-column grid</strong>
+            <p>A dashboard page can combine 8 block types: <strong>KPI metric tiles</strong> (with optional period comparisons), <strong>charts</strong> (bar, line, area, pie, donut, scatter), <strong>summary tables</strong>, <strong>embedded list views</strong>, <strong>embedded forms</strong>, <strong>markdown text</strong>, <strong>uploaded images</strong>, and <strong>custom components</strong>. Flip <strong>Edit</strong> on to drag and resize them.</p>
+          </li>
+          <li>
+            <strong>Add a shared filter bar</strong>
+            <p>Give your dashboard page shared filters—like <em>Date range</em>, <em>Owner</em>, or <em>Region</em>—so changing one dropdown at the top updates every metric tile and chart on the page at once.</p>
+          </li>
+        </ol>
+
+        <h3>Collecting requests with public forms</h3>
+        <p>Need customers, vendors, or candidates to submit information without seeing your internal records? Put a <strong>Form</strong> view on a page whose audience is set to <strong>anyone with the link</strong>.</p>
+        <ul>
+          <li><strong>Write-only by default:</strong> Public form submissions create a new row and show your custom confirmation message—they never return existing records.</li>
+          <li><strong>Multi-step wizards:</strong> Long intake forms can split into stepped sections with Next and Back buttons.</li>
+          <li><strong>Built-in safety:</strong> Public forms are rate-limited automatically, and text entered by outsiders is automatically tagged <strong>Written by outsiders</strong> (untrusted) so AI assistants treat it cautiously later.</li>
+        </ul>
+
+        <h3>Publishing on your own domain</h3>
+        <p>For public-facing pages (like a booking portal or partner directory), open <strong>App options (&hellip;) &rarr; Connect &amp; API &rarr; Custom domain</strong>, enter a domain such as <code>book.yourcompany.com</code>, and add the shown CNAME record in your DNS provider. Sharable handles the SSL certificate and status checks automatically.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 05: SHARING, ROLES & TEAM ACCESS                             -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="sharing-and-roles">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 05</span>
+          <h2>Sharing, roles &amp; team access</h2>
+        </div>
+        <p class="sect-intro">Your app starts private to you. When it is ready for Monday morning, sharing takes seconds—and you never have to choose between locking everyone out and exposing everything.</p>
+
+        <h3>1. Invite people with the live Share dialog</h3>
+        <p>Click <strong>Share</strong> in the top bar (or inside any published screen) and enter teammate or external guest email addresses, pick their access level, and add an optional note. <strong>Access changes take effect immediately</strong>—you do not need to republish your app just to add a person.</p>
+        <p>If someone you invite does not have a Sharable account yet, they receive a passwordless email link (valid for 7 days, with an automatic reminder after 3 days). They enter their name once and land straight on the exact screen you shared.</p>
+
+        <div class="callout">
+          <p><strong>Share the exact view you are looking at:</strong> Every filter, sort, view mode, and open record is stored in the page URL. Clicking <strong>Copy link</strong> sends your teammate straight to the exact same filtered view or open record.</p>
+        </div>
+
+        <h3>2. Understand the 5 audience levels</h3>
+        <p>Beyond named invitations, every app (and each individual page, Data API, or AI surface) has an audience setting:</p>
+        <div class="tbl-scroll">
+          <table>
+            <thead>
+              <tr><th>Audience</th><th>Who can open it</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Only you</td><td>Just the app owner</td><td>Early drafts and personal tools</td></tr>
+              <tr><td>Specific people</td><td>People you add in the Share dialog</td><td>Executive dashboards, HR/finance trackers</td></tr>
+              <tr><td>Everyone in the workspace</td><td>All members of your workspace</td><td>Company-wide internal ops apps</td></tr>
+              <tr><td>Signed-in people</td><td>Workspace members plus invited external guests or approved company email domains</td><td>Client portals, partner hubs (free consumer mail domains like gmail.com cannot be domain-whitelisted)</td></tr>
+              <tr><td>Anyone with the link</td><td>Anonymous visitors—no sign-in required</td><td>Public intake forms, catalogs, status pages</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Set up roles (&ldquo;Who can do what&rdquo;)</h3>
+        <p>Open <strong>App settings &rarr; Who can do what</strong> to give different teams different permissions inside the same app. Start from a built-in preset (<em>Viewer / Editor</em> or <em>Member / Manager</em>) and customize per Data type:</p>
+        <ul>
+          <li><strong>Actions:</strong> Toggle <strong>See</strong>, <strong>Add</strong>, <strong>Change</strong>, and <strong>Delete</strong>.</li>
+          <li><strong>Row filters:</strong> Restrict a role to specific rows—for example, <code>Owner is current user</code> so reps only see their own accounts while managers see all accounts.</li>
+          <li><strong>Field controls:</strong> Mark sensitive columns hidden or read-only for specific roles.</li>
+        </ul>
+        <p>Before publishing, use <strong>Preview as</strong> in the roles panel to view the app as any role or specific teammate. The server enforces the exact same narrowing during preview so you know for certain what they will see.</p>
+
+        <h3>4. Single-record sharing and Request access</h3>
+        <ul>
+          <li><strong>Share one record:</strong> Need a colleague to weigh in on one specific deal that their row filter normally hides? Share that single record from its peek panel or detail page with <em>view</em> or <em>edit</em> access—never delete, and off by default for restricted data types.</li>
+          <li><strong>Control who can invite:</strong> Choose whether app users can invite <em>teammates</em> (default), <em>teammates and guests</em>, or <em>nobody</em>.</li>
+          <li><strong>Request access:</strong> If a signed-in teammate opens a link they do not have access to yet, they see a <strong>Request access</strong> button. Their request routes straight to you (with an in-app notification bell alert and email) so you can approve or decline in one click.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 06: WORKING WITH AI ASSISTANTS (MCP)                         -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="ai-and-mcp">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 06</span>
+          <h2>Working with AI assistants (MCP)</h2>
+        </div>
+        <p class="sect-intro">Every Sharable app is agent-aware and MCP-ready out of the box. Use the AI you already work in to build apps—or hand your team&rsquo;s AI assistants a structured, governed workspace they can safely operate.</p>
+
+        <h3>Two distinct MCP servers</h3>
+        <div class="doc-card-grid">
+          <div class="doc-mini-card">
+            <h4>Builder MCP (build &amp; manage apps)</h4>
+            <p>Connect Claude or any MCP host to <code>https://app.sharable.work/mcp/builder</code> to create tables, tune views, inspect trails, handle upgrade notices, and publish apps directly from your chat.</p>
+          </div>
+          <div class="doc-mini-card">
+            <h4>App MCP (use a published app)</h4>
+            <p>Every published app gets its own MCP address under <strong>App options (&hellip;) &rarr; Connect &amp; API &rarr; AI assistants (MCP)</strong>. Connect it so teammates can search records, view live dashboards, and update rows from Claude.</p>
+          </div>
+        </div>
+
+        <h3>Using the Claude plugin</h3>
+        <p>When you connect Claude with the Sharable plugin, you get three handy slash commands right inside your conversation:</p>
+        <ul>
+          <li><code>/sharable:new &lt;description&gt;</code> — Interviews you briefly, proposes a plan, builds and polishes the app, and hands back a one-click preview link.</li>
+          <li><code>/sharable:upgrade [app]</code> — Walks through open upgrade notices from shared building blocks and applies them cleanly.</li>
+          <li><code>/sharable:explain &lt;app&gt;</code> — Produces a plain-English transparency report of what the app stores, who can reach it, and what rules apply.</li>
+        </ul>
+
+        <h3>Keeping AI writes safe: Confirmation Proposals</h3>
+        <p>You stay in charge of what AI can see and change:</p>
+        <ul>
+          <li><strong>Opt-in exposure:</strong> Only Data types and actions you explicitly expose to AI appear in an app&rsquo;s MCP tools.</li>
+          <li><strong>Human-in-the-loop Proposals:</strong> Turn on write confirmation for creates, updates, or deletes (recommended for deletions and sensitive records). When an AI asks to make that change, Sharable dry-runs all validations and shows you an interactive <strong>Proposal card</strong> right inside the chat—the change only happens after you click <strong>Confirm</strong>.</li>
+          <li><strong>Automatic untrusted-content protection:</strong> If an AI assistant reads text from a field labeled <strong>Written by outsiders</strong> (such as a public form submission or imported spreadsheet notes), Sharable automatically requires your click confirmation for every subsequent write in that conversation—stopping prompt-injection attacks cold.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 07: CONNECTIONS, SANDBOXES & DATA FLOWS                      -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="connections-and-flows">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 07</span>
+          <h2>Connected systems &amp; Data flows</h2>
+        </div>
+        <p class="sect-intro">Stop exporting CSVs every Friday. Connect the tools your business already runs on, test changes safely in a sandbox, and build automated Data flows that keep cleaned tables up to date.</p>
+
+        <h3>1. Connect your existing systems</h3>
+        <p>Open <strong>Workspace &rarr; Connections</strong> to link built-in connectors:</p>
+        <ul>
+          <li><strong>Salesforce:</strong> Live or synced objects (supports My Domain and Salesforce sandboxes) with write-through—so edits in Sharable update Salesforce directly and surface Salesforce validation errors right on the field.</li>
+          <li><strong>Google Sheets &amp; Airtable:</strong> Connect bases or sheets as live or synced tables.</li>
+          <li><strong>Snowflake:</strong> Connect with a programmatic access token for live read-only tables and views, with dashboard summaries pushed down to execute inside Snowflake.</li>
+          <li><strong>Any HTTPS REST API:</strong> Need to connect Stripe, Shopify, HubSpot, or an internal tool? Describe it as a <strong>Custom REST connector</strong> (or TypeScript code connector) and Sharable enforces the host allowlist and auth automatically.</li>
+        </ul>
+
+        <div class="callout tip">
+          <p><strong>Need IT to sign in for you?</strong> If you do not have admin credentials for Salesforce or Snowflake, click <strong>Ask an admin</strong>. Sharable generates a ready-to-send message and a secure setup link for your administrator.</p>
+        </div>
+
+        <h3>2. Live tables vs. Synced tables</h3>
+        <ul>
+          <li><strong>Live tables</strong> query the source system directly when someone opens a view—ideal for up-to-the-second data or Snowflake warehouses where data should stay put.</li>
+          <li><strong>Synced tables</strong> keep a fast, scheduled copy inside Sharable (with write-through on edits) so you can search, filter, and feed downstream Data flows effortlessly.</li>
+        </ul>
+        <p>Sharable checks every active connection daily with read-only health probes (you can also click <strong>Check now</strong> anytime) and detects <strong>schema drift</strong> if an admin renames or removes a column in Salesforce—flagging the affected field gracefully instead of crashing your app.</p>
+
+        <h3>3. Test safely with a Sandbox</h3>
+        <p>When working against an important connected system, create a <strong>Sandbox</strong> environment. Your app definitions stay shared, while records and connections stay isolated. Use <strong>Fill sandbox</strong> to copy masked sample records from production into your sandbox so you can test new workflows without touching real customer data. Builder previews automatically use your sandbox when one exists.</p>
+
+        <h3>4. Combine and clean data with Data flows</h3>
+        <p>A <strong>Data flow</strong> (under <strong>Workspace &rarr; Data flows</strong>) takes one or more native or synced tables, runs ordered transformation steps, and maintains a clean, read-only output table automatically whenever upstream sources change or on a schedule:</p>
+        <ul>
+          <li><strong>Normalise:</strong> Trim whitespace, standardize casing, lowercase email domains, and format phone numbers.</li>
+          <li><strong>Filter &amp; Dedupe:</strong> Keep only relevant rows and collapse duplicates (keeping the first, last, or most complete row).</li>
+          <li><strong>Combine:</strong> Join multiple tables by a match key—picking which source owns each column when two systems disagree.</li>
+          <li><strong>Aggregate &amp; Mask:</strong> Roll up summaries or mask sensitive columns (full, partial, or hashed) before sharing with wider teams.</li>
+        </ul>
+        <p>Every output column automatically tracks its <strong>lineage</strong> back to the source tables and inherits the highest sensitivity classification—so governance follows your data automatically.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 08: REUSABLE BUILDING BLOCKS & SCALING                       -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="library-and-reuse">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 08</span>
+          <h2>Shared building blocks &amp; scaling</h2>
+        </div>
+        <p class="sect-intro">Once your team builds more than one app, stop recreating the same Customers table or Approval rules from scratch. Put them in the Library so every app stays in sync.</p>
+
+        <h3>Sharing a building block to the Library</h3>
+        <p>Any builder can promote a Data type (and the table it relies on) into <strong>Workspace &rarr; Library</strong>. Two things are important to know:</p>
+        <ul>
+          <li><strong>Sharing in the Library is about reuse, not data access:</strong> It lets other builders add that building block to their apps. It never grants anyone access to records—each app keeps its own audience and roles.</li>
+          <li><strong>Apps never break silently:</strong> Every update to a shared block is classified automatically as a <strong>Fix</strong> (bug/label tweak), an <strong>Update</strong> (additive change like a new column), or a <strong>Breaking update</strong> (removing or changing a column another app relies on).</li>
+        </ul>
+
+        <h3>Automatic updates vs. Upgrade notices</h3>
+        <p>Each app chooses an update policy: <em>Compatible updates</em> (auto-receives Fixes and additive Updates), <em>Fixes only</em>, or <em>Manual</em>. When a shared block ships a <strong>Breaking update</strong>, consuming apps keep running safely on their pinned version and receive an <strong>Upgrade notice</strong>. Open <strong>App options (&hellip;) &rarr; Updates</strong> (or run <code>/sharable:upgrade</code> in Claude) to review the plain-English upgrade plan and apply it in one click.</p>
+
+        <h3>Collaborating without stepping on toes</h3>
+        <p>If another team owns a shared building block you rely on, you have two clean paths:</p>
+        <ul>
+          <li><strong>Suggest a change (Change request):</strong> Propose an edit to the owner. When they accept, every app using the block benefits.</li>
+          <li><strong>Make your own copy (Fork):</strong> Branch off your own editable copy when your team truly needs to diverge—and rebase later if you want to pull in upstream improvements.</li>
+        </ul>
+
+        <h3>Scaling across multiple workspaces</h3>
+        <ul>
+          <li><strong>Organisation Library (<code>Library &rarr; Your organisation</code>):</strong> Admins who manage multiple workspaces can group them into an Organisation, publish approved building blocks, and import them into other workspaces as read-only copies that stay up to date automatically.</li>
+          <li><strong>Shared tables (<code>Workspace &rarr; Shared tables</code>):</strong> Share a live Data type directly with another workspace (read-only or read-write, optionally limited to named people). The owning workspace&rsquo;s Data rules continue to apply on every read, and revoking the share stops access instantly.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- GUIDE 09: GOVERNANCE, 3D INSPECT & ENTERPRISE SETUP                -->
+    <!-- ================================================================== -->
+    <section class="doc-sect" id="governance-and-inspect">
+      <div class="doc-prose">
+        <div class="doc-sect-head">
+          <span class="guide-badge">Guide 09</span>
+          <h2>Governance, 3D Inspect &amp; enterprise setup</h2>
+        </div>
+        <p class="sect-intro">Most AI app builders turn into shadow IT the moment a company grows. Sharable gives IT clear guardrails and complete visibility—without slowing down the people doing the work.</p>
+
+        <h3>1. Data classification and Data rules (guardrails without bottlenecks)</h3>
+        <p>Every column in Sharable carries a sensitivity level (<em>Public</em>, <em>Internal</em>, <em>Confidential</em>, <em>Restricted</em>) and optional labels (<em>Personal</em>, <em>Health</em>, <em>Card</em>, <em>Financial</em>, <em>Secret</em>, <em>Written by outsiders</em>). Sharable suggests labels automatically on spreadsheet import and table creation, and changes apply live across the workspace without republishing.</p>
+        <p>Under <strong>Workspace &rarr; Data rules</strong>, admins write rules as plain-English sentences that decide what happens to sensitive data across apps, AI assistants, exports, APIs, and code with network access:</p>
+        <ul>
+          <li><strong>Shaping rules:</strong> Leave a field out, partly hide it (mask), fully hide it, replace it with a hash code, or record every read in the audit log.</li>
+          <li><strong>Audience caps:</strong> Automatically cap how wide an app can be shared based on the fields it exposes (including fields used inside calculated formulas!). Sharable <strong>never blocks publishing</strong>—instead, it narrows the effective audience to the safe ceiling and tells the builder why, along with one-line suggestions (like hiding that one sensitive column from a public page).</li>
+        </ul>
+
+        <h3>2. Inspecting your app in 3D and tracing Record trails</h3>
+        <p>Ever wondered <em>why</em> a rule blocked a save, or where a number on a dashboard actually comes from? Toggle <strong>Inspect</strong> in the Builder bar to open Sharable&rsquo;s 3D architectural view of your app across three floors:</p>
+        <ul>
+          <li><strong>Floor 1 — Screens &amp; Summaries:</strong> What people see (pages, views, charts, API and MCP surfaces).</li>
+          <li><strong>Floor 2 — Engine Room:</strong> Rules, calculated fields, automations, and workspace privacy shields.</li>
+          <li><strong>Floor 3 — Data Vaults &amp; Docks:</strong> Native tables, synced/live tables, and external connection docks.</li>
+        </ul>
+        <p>Turn on <strong>Live</strong> replay to watch records travel through your app step by step, filter by <strong>Stopped only</strong> or <strong>From AI assistants</strong>, click <strong>See why</strong> on any refused save in preview, or click <strong>See how this was saved</strong> inside any record&rsquo;s history tab.</p>
+
+        <h3>3. Self-documenting transparency (&ldquo;How this app works&rdquo;)</h3>
+        <p>Open <strong>App options (&hellip;) &rarr; How this app works</strong> on any app to read a plain-English report (available for both the live version and unpublished changes) covering data sources, sensitive fields, effective audience per surface, roles, AI confirmation rules, code automations, and external hosts contacted.</p>
+
+        <h3>4. Audit, Privacy requests (DSAR) &amp; Legal holds</h3>
+        <ul>
+          <li><strong>Data map (<code>Workspace &rarr; Data map</code>):</strong> See every sensitive column mapped to every live screen exposing it, plus a workspace-wide <strong>Activity</strong> log filterable by publishing, data changes, design changes, data rules, and automations.</li>
+          <li><strong>Privacy requests (<code>Workspace &rarr; Privacy requests</code>):</strong> Search a person by email, phone, or full name across all stored tables and environments, then run <strong>Access</strong> (JSON export including history), <strong>Anonymise</strong> (scrubs personal fields across rows, history, and trails), or <strong>Delete</strong>. Place a <strong>Legal hold</strong> anytime to pause anonymisation or deletion until released.</li>
+        </ul>
+
+        <h3>5. Enterprise SSO, SCIM &amp; Two-way GitHub sync</h3>
+        <ul>
+          <li><strong>SSO &amp; SCIM (<code>Workspace &rarr; Sign-in</code>):</strong> Configure your company&rsquo;s OIDC or SAML identity provider after verifying your domain via a DNS TXT record (<code>_sharable-verify</code>), and generate a SCIM 2.0 bearer token for Okta or Entra ID to add, rename, and deactivate workspace members automatically.</li>
+          <li><strong>Two-way GitHub sync (<code>App options &rarr; Files &amp; GitHub</code>):</strong> Link any app to a GitHub repository in commit mode or pull-request-per-publish mode. Every app exports as clean, open-standard YAML (<code>sharable.yaml</code>, <code>tables/</code>, <code>views/</code>, <code>functions/</code>)—and in commit mode, edits made in GitHub sync back into your draft within two minutes with side-by-side conflict resolution.</li>
+        </ul>
+
+        <div class="next-cards">
+          <a class="next-card" href="/docs/reference">
+            <span>Next track</span>
+            <b>Feature Reference &rarr;</b>
+            <small>Look up any building block, field type, setting, or governance rule by name.</small>
+          </a>
+          <a class="next-card" href="/docs/api">
+            <span>For developers</span>
+            <b>API &amp; Developer Docs &rarr;</b>
+            <small>REST Data API, Admin API, MCP servers, webhooks, SCIM 2.0, YAML spec &amp; SDKs.</small>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- @partial:footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="brand-link" aria-label="Sharable home">
+        <img class="brand-logo brand-logo-light" src="/images/sharable-lockup-light.svg" alt="Sharable" height="24" width="110"/>
+        <img class="brand-logo brand-logo-dark" src="/images/sharable-lockup-dark.svg" alt="Sharable" height="24" width="110"/>
+      </a>
+      <p class="footer-tagline">Your work, sharable.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href="/publish">Publish everywhere</a>
+        <a href="/architecture">Architecture</a>
+        <a href="/security">Security &amp; IT</a>
+        <a href="/pricing">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h3>Documentation</h3>
+        <a href="/docs/guides" aria-current="page">Guides</a>
+        <a href="/docs/reference">Feature Reference</a>
+        <a href="/docs/api">API &amp; Developers</a>
+        <a href="/docs" aria-current="page">All docs</a>
+      </div>
+      <div class="footer-col">
+        <h3>Get building</h3>
+        <a href="https://app.sharable.work/sign-up">Start free</a>
+        <a href="https://app.sharable.work/sign-in">Log in</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Sharable</span>
+    <span>sharable.work</span>
+  </div>
+</footer>
+<!-- /@partial:footer -->
+<script src="/js/site.js?v=e8ec0e42" defer></script>
+<script src="/js/docs.js?v=bbb63b2c" defer></script>
+</body>
+</html>

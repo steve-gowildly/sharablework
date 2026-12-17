@@ -90,7 +90,7 @@ def apply_aria_current(fragment: str, path: str) -> str:
 
     def mark(m: re.Match[str]) -> str:
         href = m.group(1)
-        if href == path:
+        if href == path or (href != "/" and path.startswith(href + "/")):
             return f'<a href="{href}" aria-current="page">'
         return m.group(0)
 

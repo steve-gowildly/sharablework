@@ -10,6 +10,13 @@
 - [Security & IT](https://sharable.work/security): Policy-based sharing, enforced connectivity, data lineage, local runtime agent, and self-hosting.
 - [Pricing](https://sharable.work/pricing): Predictable, fixed service pricing with zero token math.
 
+## Documentation
+
+- [Documentation Overview](https://sharable.work/docs): Hub for guides, product feature reference, and developer API docs.
+- [Guides](https://sharable.work/docs/guides): Step-by-step non-technical guides from Getting Started to enterprise governance.
+- [Feature Reference](https://sharable.work/docs/reference): Deep-linkable plain-English explanations for every Sharable feature and building block.
+- [API & Developer Reference](https://sharable.work/docs/api): REST Data API, Admin API, Builder and App MCP servers, Standard Webhooks, SCIM 2.0, YAML package format, CLI, and TypeScript SDKs.
+
 ## App
 
 - [Start building](https://app.sharable.work/sign-up): Create a workspace and build your first app.

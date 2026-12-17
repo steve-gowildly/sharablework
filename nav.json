@@ -17,6 +17,10 @@
     {
       "label": "Pricing",
       "href": "https://sharable.work/pricing"
+    },
+    {
+      "label": "Docs",
+      "href": "https://sharable.work/docs"
     }
   ]
 }
