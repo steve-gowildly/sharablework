@@ -1,6 +1,6 @@
 /**
  * Sharable marketing site runtime:
- * - Light/dark theme toggle (matches ds0-platform brand tokens)
+ * - Light/dark theme toggle (matches sharablework/platform brand tokens)
  * - Mobile navigation drawer
  * - Auth-hint awareness (`sharable_authed=1` cookie set by app.sharable.work on .sharable.work)
  * - Hero "Build it. Share it." prompt typing animation + Tab completion + handoff to app.sharable.work
@@ -83,7 +83,7 @@
     });
   }
 
-  // ---- Hero PromptInput (mirrors ds0-platform/packages/web/src/Landing.tsx)
+  // ---- Hero PromptInput (mirrors sharablework/platform packages/web/src/Landing.tsx)
   var form = document.getElementById('heroPromptForm');
   var input = document.getElementById('heroPromptInput');
   var hint = document.getElementById('heroPromptHint');

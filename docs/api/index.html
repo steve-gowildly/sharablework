@@ -41,9 +41,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/site.css?v=88ad5758"/>
+<link rel="stylesheet" href="/css/site.css?v=014a3681"/>
 <!-- /@partial:head-common -->
-<link rel="stylesheet" href="/css/docs.css?v=3c4e14ec"/>
+<link rel="stylesheet" href="/css/docs.css?v=0ae1e740"/>
 </head>
 <body>
 <!-- @partial:header -->
@@ -237,7 +237,7 @@
               <tbody>
                 <tr><td>Data API Key</td><td><code>Authorization: Bearer ulk_&lt;16hex&gt;_&lt;48hex&gt;</code></td><td>Single app&rsquo;s <code>/api/w/:ws/apps/:app/v1/*</code> in production only. Acts as creator, always runs on channel <code>api</code>, optional <code>readOnly: true</code>. Rejected on Admin API &amp; MCP.</td></tr>
                 <tr><td>Session / Bearer</td><td><code>Authorization: Bearer &lt;token&gt;</code> or session cookie</td><td>Better Auth token (returned in <code>set-auth-token</code> on <code>POST /api/auth/sign-in/email</code>). Accepted on Admin API, Data API, CLI, and MCP.</td></tr>
-                <tr><td>MCP OAuth 2.1 JWT</td><td><code>Authorization: Bearer &lt;jwt&gt;</code></td><td>Issued via Dynamic Client Registration (RFC 7591) &amp; PKCE, resource-bound to <code>&lt;origin&gt;/mcp</code>. Scopes: <code>openid profile email offline_access unlovable</code>.</td></tr>
+                <tr><td>MCP OAuth 2.1 JWT</td><td><code>Authorization: Bearer &lt;jwt&gt;</code></td><td>Issued via Dynamic Client Registration (RFC 7591) &amp; PKCE, resource-bound to <code>&lt;origin&gt;/mcp</code>. Scopes: <code>openid profile email offline_access sharable</code>.</td></tr>
                 <tr><td>SCIM 2.0 Token</td><td><code>Authorization: Bearer ulscim_&lt;16hex&gt;_&lt;48hex&gt;</code></td><td>Workspace-scoped admin token accepted exclusively on <code>/api/scim/v2/*</code>.</td></tr>
                 <tr><td>Function Token</td><td><code>Authorization: Bearer ufn.&lt;claims&gt;.&lt;sig&gt;</code></td><td>Short-lived per-run HMAC token injected into sandboxed functions for <code>/api/fn/v1/{records,fetch,ai}</code>.</td></tr>
                 <tr><td>Anonymous / Visitor</td><td>No header</td><td>Evaluated against the app&rsquo;s or page&rsquo;s effective <code>audience</code> (<code>public</code> read-only or write-only public forms).</td></tr>
@@ -281,10 +281,10 @@
               <tbody>
                 <tr><td>ETag / If-Match</td><td>Resp / Req</td><td>Optimistic concurrency on record <code>PATCH</code> (<code>"&lt;version&gt;"</code>) and definition <code>PUT</code> (<code>"&lt;revision&gt;"</code>). Mismatch returns <code>409 Conflict</code>.</td></tr>
                 <tr><td>Sharable-Contract</td><td>Req &amp; Resp</td><td>Pin an app Data API contract major (e.g. <code>Sharable-Contract: 1</code>). Previous major stays live 90 days (extendable to 1 year); server emits <code>Deprecation: @&lt;unix&gt;</code> and <code>Sunset: &lt;HTTP-date&gt;</code> headers when deprecated.</td></tr>
-                <tr><td>unlovable-environment</td><td>Request</td><td>Select workspace environment (<code>production</code> or <code>sandbox</code>); can also be passed as <code>?env=sandbox</code>. Preview routes default to <code>sandbox</code> when one exists.</td></tr>
-                <tr><td>unlovable-preview-as</td><td>Request</td><td>On <code>/preview/v1/*</code> only: impersonate an app role name or member id for server-enforced permission testing.</td></tr>
-                <tr><td>unlovable-origin</td><td>Request</td><td>Audit provenance on definition writes: <code>studio</code>, <code>builder-mcp</code>, <code>assistant</code>, <code>cli</code>, or <code>github</code>.</td></tr>
-                <tr><td>unlovable-trail</td><td>Response</td><td>Returned on non-GET record calls by builders (<code>trl_…</code>) for inspecting the exact data-plane trace via <code>GET /api/admin/v1/w/:ws/trails/:id</code>.</td></tr>
+                <tr><td>sharable-environment</td><td>Request</td><td>Select workspace environment (<code>production</code> or <code>sandbox</code>); can also be passed as <code>?env=sandbox</code>. Preview routes default to <code>sandbox</code> when one exists.</td></tr>
+                <tr><td>sharable-preview-as</td><td>Request</td><td>On <code>/preview/v1/*</code> only: impersonate an app role name or member id for server-enforced permission testing.</td></tr>
+                <tr><td>sharable-origin</td><td>Request</td><td>Audit provenance on definition writes: <code>studio</code>, <code>builder-mcp</code>, <code>assistant</code>, <code>cli</code>, or <code>github</code>.</td></tr>
+                <tr><td>sharable-trail</td><td>Response</td><td>Returned on non-GET record calls by builders (<code>trl_…</code>) for inspecting the exact data-plane trace via <code>GET /api/admin/v1/w/:ws/trails/:id</code>.</td></tr>
               </tbody>
             </table>
           </div>
@@ -298,7 +298,7 @@ ETag: "4"
 Sharable-Contract: 1
 Deprecation: @1797379200
 Sunset: Wed, 16 Dec 2026 00:00:00 GMT
-unlovable-trail: trl_01jf8x3k9m2p7q4r</code></pre>
+sharable-trail: trl_01jf8x3k9m2p7q4r</code></pre>
           </div>
         </div>
       </div>
@@ -834,7 +834,7 @@ curl -o deals.parquet \
               <span class="chip get">GET / POST</span>
               <span class="route">/api/w/:ws/apps/:app/preview/v1/*</span>
             </div>
-            <p>App builders can exercise unpublished drafts at <code>/api/w/:ws/apps/:app/preview/v1/*</code> (exposes <code>_runtime</code>, <code>_actions</code>, <code>fn</code>, <code>_exports</code>, <code>_queries</code>, and full <code>/:recordType</code> CRUD). Preview routes automatically target the workspace&rsquo;s <code>sandbox</code> environment when one exists and support <code>unlovable-preview-as: &lt;role-or-member&gt;</code>.</p>
+            <p>App builders can exercise unpublished drafts at <code>/api/w/:ws/apps/:app/preview/v1/*</code> (exposes <code>_runtime</code>, <code>_actions</code>, <code>fn</code>, <code>_exports</code>, <code>_queries</code>, and full <code>/:recordType</code> CRUD). Preview routes automatically target the workspace&rsquo;s <code>sandbox</code> environment when one exists and support <code>sharable-preview-as: &lt;role-or-member&gt;</code>.</p>
             <p>Live human-session endpoints on <code>/v1</code> also include:</p>
             <ul>
               <li><code>GET / POST …/v1/_share</code> — Inspect share policy or invite named emails / grant single-record access.</li>
@@ -846,7 +846,7 @@ curl -o deals.parquet \
               <div class="code-bar"><div class="code-bar-left"><span class="c-label">Preview as role</span><span class="c-hint">builder session</span></div></div>
               <pre><code class="lang-bash">curl "https://app.sharable.work/api/w/acme/apps/crm/preview/v1/deal" \
   -H "Authorization: Bearer &lt;session-token&gt;" \
-  -H "unlovable-preview-as: sales_rep"</code></pre>
+  -H "sharable-preview-as: sales_rep"</code></pre>
             </div>
           </div>
         </div>
@@ -921,7 +921,7 @@ curl -o deals.parquet \
                 <p>Revision ETag returned by <code>GET /:kind/:name</code>.</p>
               </div>
               <div class="param">
-                <div class="p-head"><code>unlovable-summary</code><span class="p-type">string</span></div>
+                <div class="p-head"><code>sharable-summary</code><span class="p-type">string</span></div>
                 <p>Human-readable summary saved in the definition&rsquo;s change log.</p>
               </div>
             </div>
@@ -935,8 +935,8 @@ curl -o deals.parquet \
               <div class="code-bar"><div class="code-bar-left"><span class="c-label">Request</span><span class="c-hint">add validation rule</span></div></div>
               <pre><code class="lang-bash">curl -X PUT "https://app.sharable.work/api/admin/v1/w/acme/record-types/deal" \
   -H "Authorization: Bearer &lt;session-token&gt;" \
-  -H "unlovable-origin: cli" \
-  -H "unlovable-summary: Require lost reason" \
+  -H "sharable-origin: cli" \
+  -H "sharable-summary: Require lost reason" \
   -H "Content-Type: application/json" \
   -d '{
     "validations": [
@@ -1116,11 +1116,11 @@ claude mcp add --transport http acme-crm \
           </div>
           <div class="code">
             <div class="code-bar"><div class="code-bar-left"><span class="c-label">MCP App widget resources</span><span class="c-hint">text/html;profile=mcp-app</span></div></div>
-            <pre><code class="lang-bash">ui://unlovable/record-list.&lt;hash&gt;.html
-ui://unlovable/record-detail.&lt;hash&gt;.html
-ui://unlovable/proposal-review.&lt;hash&gt;.html
-ui://unlovable/page.&lt;hash&gt;.html
-ui://unlovable/component-&lt;name&gt;.&lt;hash&gt;.html</code></pre>
+            <pre><code class="lang-bash">ui://sharable/record-list.&lt;hash&gt;.html
+ui://sharable/record-detail.&lt;hash&gt;.html
+ui://sharable/proposal-review.&lt;hash&gt;.html
+ui://sharable/page.&lt;hash&gt;.html
+ui://sharable/component-&lt;name&gt;.&lt;hash&gt;.html</code></pre>
           </div>
         </div>
       </div>
@@ -1150,7 +1150,7 @@ ui://unlovable/component-&lt;name&gt;.&lt;hash&gt;.html</code></pre>
                 <tr><td>update_record</td><td>Write / Proposal</td><td><code>{ recordType, id, values }</code> — Updates record or returns a Proposal.</td></tr>
                 <tr><td>delete_record</td><td>Destructive</td><td><code>{ recordType, id }</code> — Soft-deletes record or returns a Proposal.</td></tr>
                 <tr><td>share</td><td>Write</td><td><code>{ people: string[], recordType?, id?, view?, note?, canChange? }</code> — Shares app, view, or single record (blocked when tainted).</td></tr>
-                <tr><td>confirm_proposal / dismiss_proposal</td><td>Widget-only</td><td><code>{ proposal, token }</code> — Hidden from the LLM (<code>ui.visibility: ['app']</code>); called only by the widget UI using a one-time <code>_meta['unlovable/confirmToken']</code>.</td></tr>
+                <tr><td>confirm_proposal / dismiss_proposal</td><td>Widget-only</td><td><code>{ proposal, token }</code> — Hidden from the LLM (<code>ui.visibility: ['app']</code>); called only by the widget UI using a one-time <code>_meta['sharable/confirmToken']</code>.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1343,7 +1343,7 @@ roles:
             <table class="api-tbl">
               <thead><tr><th>Command</th><th>Description</th></tr></thead>
               <tbody>
-                <tr><td>sharable login [--url] [--email]</td><td>Authenticates and stores bearer token in <code>~/.config/sharable/credentials.json</code> (mode <code>0600</code>). Also reads <code>UNLOVABLE_TOKEN</code>.</td></tr>
+                <tr><td>sharable login [--url] [--email]</td><td>Authenticates and stores bearer token in <code>~/.config/sharable/credentials.json</code> (mode <code>0600</code>). Also reads <code>SHARABLE_TOKEN</code>.</td></tr>
                 <tr><td>sharable apps</td><td>Lists apps in your workspace.</td></tr>
                 <tr><td>sharable pull &lt;app&gt; [--dir] [--version N]</td><td>Downloads YAML definitions and writes <code>.sharable/app.json</code>.</td></tr>
                 <tr><td>sharable push [--dir]</td><td>Pushes local YAML definition changes (<code>sharable.yaml</code>, <code>tables/</code>, <code>record-types/</code>, <code>views/</code>, <code>queries/</code>, <code>pages/</code>) to the draft.</td></tr>
@@ -1456,7 +1456,7 @@ export default defineFunction({
   </div>
 </footer>
 <!-- /@partial:footer -->
-<script src="/js/site.js?v=001a0fb8" defer></script>
+<script src="/js/site.js?v=bc0ca38c" defer></script>
 <script src="/js/docs.js?v=e38304e5" defer></script>
 </body>
 </html>
